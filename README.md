@@ -181,40 +181,26 @@ WuQi status handling, ZR DSP output, and real remote link loss.
 
 ## Disclaimer
 
-This is a hobby project, not a product. Hobbies are allowed to be bad.
+This is a hobby project, not a product. Most of the code was written by AI
+coding agents. A human was going to review it. First they had to fix the tests,
+then the README, then one small edge case. The tests are green now. The review
+is still pending.
 
-It contains 248 product entries, five chipset dialects, three frontends, and
-zero hardware tests. The ratio is intentional.
+The code talks to consumer hardware over undocumented protocols. When it works,
+that is a pleasant coincidence. When it does not, that is the expected behavior.
+The author accepts no liability for anything it does or fails to do and claims
+no rights regarding its functionality — not out of generosity, but because most
+of the functionality is still theoretical.
 
-AI wrote most of the code. A human read part of it. The tests check the code
-against assumptions the same AI made. The tests pass. That is the entire
-verification.
+The tests pass. The earbuds have not been connected. Those are different kinds
+of approval.
 
-This project has never been connected to the earbuds it controls. It has not
-made them produce a sound, change a mode, or update a setting. The codec tests
-pass; the build passes; the earbuds have not been tested.
+QCY has not approved, funded, or likely noticed this project. Nobody has
+complained, which is the closest thing to approval this project has received.
+QCY and its product names belong to their respective owners.
 
-The CLI exposes 67 commands. None has changed a setting on real earbuds.
-
-The architecture diagram is accurate: ten arrows, none pointing at an earbud.
-This is not a mistake. The project has never connected to one.
-
-The commands are undocumented and reverse-engineered. A wrong command can leave
-the earbuds unresponsive or drain the battery.
-
-QCY has not endorsed this project. QCY has not been asked.
-
-If the earbuds stop working, the official QCY app is the recommended recovery
-method. That method is also untested here.
-
-No warranty, no liability, no support, no refund. The price is zero; the refund
-is zero; the number of hardware tests is zero. This is the only consistent part
-of the project.
-
-Licensed under the WTFPL: do what the fuck you want. The author did.
-
-Maintenance happens when the author uses QCY earbuds. When the author stops,
-the project stops. There is no plan for this.
+Maintenance continues while the author is interested. After that, the
+repository stays up, the issues stay open, and the review stays pending.
 
 ## License
 
