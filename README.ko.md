@@ -74,15 +74,18 @@ quicky device --vendor jl-new AA:BB:CC:DD:EE:FF info
 
 ## 아키텍처 한눈에 보기
 
-```
-cmd/quicky   cmd/quicky-tui   cmd/quicky-gui
-      \            |             /
-       +--------> lib <---------+        공개 파사드
-                    |
-              internal/device           BlueZ 전송, 클라이언트, 큐
-              /              \
-   internal/protocol/*   internal/command + internal/response
-      JL/WuQi/ZR             QCY 빌더 + 타입 파싱
+```mermaid
+flowchart TD
+    CLI["cmd/quicky"] --> LIB["lib<br/>공개 파사드"]
+    TUI["cmd/quicky-tui"] --> LIB
+    GUI["cmd/quicky-gui"] --> LIB
+    LIB --> DEV["internal/device<br/>BlueZ 전송 · 클라이언트 · 큐"]
+    LIB --> DISC["internal/discovery<br/>스캐너"]
+    LIB --> PROD["internal/product<br/>248개 제품 카탈로그"]
+    DEV --> PROTO["internal/protocol<br/>JL · WuQi · ZR 코덱"]
+    DEV --> CMD["internal/command + internal/response<br/>QCY 빌더 · 타입 파싱"]
+    DEV --> UTIL["internal/utils<br/>제조사 데이터 파서"]
+    DISC --> UTIL
 ```
 
 라이브러리는 프런트엔드에 의존하지 않습니다. 프런트엔드는 `lib`에만

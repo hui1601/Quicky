@@ -77,15 +77,18 @@ quicky device --vendor jl-new AA:BB:CC:DD:EE:FF info
 
 ## Architecture at a glance
 
-```
-cmd/quicky   cmd/quicky-tui   cmd/quicky-gui
-      \            |             /
-       +--------> lib <---------+        public façade
-                    |
-              internal/device           BlueZ transport, clients, queue
-              /              \
-   internal/protocol/*   internal/command + internal/response
-      JL/WuQi/ZR             QCY builders + typed parsing
+```mermaid
+flowchart TD
+    CLI["cmd/quicky"] --> LIB["lib<br/>public façade"]
+    TUI["cmd/quicky-tui"] --> LIB
+    GUI["cmd/quicky-gui"] --> LIB
+    LIB --> DEV["internal/device<br/>BlueZ transport · clients · queue"]
+    LIB --> DISC["internal/discovery<br/>advertisement scan · vendor routing"]
+    LIB --> PROD["internal/product<br/>248-product catalog"]
+    DEV --> PROTO["internal/protocol<br/>JL · WuQi · ZR codecs"]
+    DEV --> CMD["internal/command + internal/response<br/>QCY builders · typed parsing"]
+    DEV --> UTIL["internal/utils<br/>manufacturer data parsing"]
+    DISC --> UTIL
 ```
 
 The library never imports a frontend. Frontends depend only on `lib` and probe

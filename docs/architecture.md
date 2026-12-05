@@ -4,19 +4,18 @@ Quicky is a Go library with three frontends. The dependency direction is
 one-way: frontends depend on `lib`, `lib` depends on the internal core, and the
 core never imports a frontend.
 
-```
-cmd/quicky        cmd/quicky-tui        cmd/quicky-gui
-     \                  |                   /
-      +----------> lib (public façade) <---+
-                         |
-                 internal/device
-             (BlueZ transport, clients)
-                    /          \
-      internal/protocol      internal/command
-        jl / wuqi / zr       builders + EQ codecs
-                    \          /
-                  internal/response
-             (typed parsing + dispatch)
+```mermaid
+flowchart TD
+    CLI["cmd/quicky"] --> LIB["lib<br/>public façade"]
+    TUI["cmd/quicky-tui"] --> LIB
+    GUI["cmd/quicky-gui"] --> LIB
+    LIB --> DEV["internal/device<br/>BlueZ transport · clients · queue"]
+    LIB --> DISC["internal/discovery<br/>advertisement scan · vendor routing"]
+    LIB --> PROD["internal/product<br/>248-entry catalog"]
+    DEV --> PROTO["internal/protocol<br/>JL · WuQi · ZR codecs"]
+    DEV --> CMD["internal/command + internal/response<br/>QCY builders · typed parsing · dispatch"]
+    DEV --> UTIL["internal/utils<br/>manufacturer-data parsing"]
+    DISC --> UTIL
 ```
 
 ## Package map
