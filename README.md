@@ -182,12 +182,8 @@ WuQi status handling, ZR DSP output, and real remote link loss.
 ## Disclaimer
 
 This is a hobby project, not a product. Most of the code was written by AI
-coding agents. A human was going to review it. Before the review, they made
-coffee. While making coffee, they noticed a failing test. While fixing the test,
-they noticed a wrong sentence in the README. While fixing the README, they
-noticed one small edge case. While fixing the edge case, they wrote this
-paragraph. The coffee is cold now. The review has not started. The only part
-of this project a human has probably reviewed is this disclaimer.
+coding agents. A human was supposed to review it. Where did they go? Probably
+writing this paragraph.
 
 The code talks to consumer hardware over undocumented protocols. When it works,
 that is a pleasant coincidence. When it does not, that is the expected behavior.
