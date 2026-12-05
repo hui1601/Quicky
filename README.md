@@ -181,21 +181,26 @@ WuQi status handling, ZR DSP output, and real remote link loss.
 
 ## Disclaimer
 
-This is an independent reverse-engineering hobby project. It is not affiliated
-with or endorsed by QCY, and QCY probably wishes this project had never seen
-the light of day.
+This is AI slop. Not "AI-assisted", not "carefully curated" — a pile of Go
+written by coding agents with minimal human review, aimed at consumer hardware
+through reverse-engineered BLE protocols. The code quality is a mess. I don't
+care; it's a hobby project, not a product.
 
-Most of the code was written by AI coding agents with only a light dusting of
-human review, so quality ranges from "surprisingly fine" to "why is this even
-here?" It speaks undocumented BLE protocols to real consumer hardware. It may
-not work at all, may behave differently per firmware version, and could brick
-your earbuds, drain their batteries, or make you miss an alarm.
+It is not affiliated with or endorsed by QCY. QCY probably wishes this project
+had never seen the light of day, and honestly, fair enough.
 
-Nothing here has been validated on actual hardware; passing codec and build
-tests shows internal consistency, not that real earbuds will respond.
+It might work. It might brick your earbuds, drain the battery, miss an alarm, or
+do something nobody asked for. Nothing has been tested on real hardware;
+passing codec and build tests only shows that the code is internally consistent,
+not that your earbuds will answer.
 
-No warranty is offered, no liability is accepted, and no rights are claimed
-over its functionality. You use it at your own risk.
+No warranty, no liability. If something goes wrong, that's between you and your
+firmware. The project is released under the WTFPL, so do what the fuck you want
+— just don't come crying to me.
 
-Maintenance is best-effort and may stall whenever the author isn't actively
-using QCY earbuds.
+Maintenance happens when the author feels like it and may stop the moment the
+QCY earbuds leave the desk.
+
+## License
+
+WTFPL v2 — Do What The Fuck You Want To Public License. See [LICENSE](LICENSE).
