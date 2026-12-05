@@ -182,8 +182,7 @@ WuQi status handling, ZR DSP output, and real remote link loss.
 ## Disclaimer
 
 This is a hobby project, not a product. Most of the code was written by AI
-coding agents. A human was supposed to review it. Where did they go? Probably
-writing this paragraph.
+coding agents. A human was supposed to review it. Where did they go?
 
 The code talks to consumer hardware over undocumented protocols. When it works,
 that is a pleasant coincidence. When it does not, that is the expected behavior.
