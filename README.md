@@ -196,8 +196,8 @@ pass; the build passes; the earbuds have not been tested.
 
 The CLI exposes 67 commands. None has changed a setting on real earbuds.
 
-The architecture diagram is accurate. It was checked against the imports. The
-earbuds were not checked against anything.
+The architecture diagram is accurate: ten arrows, none pointing at an earbud.
+This is not a mistake. The project has never connected to one.
 
 The commands are undocumented and reverse-engineered. A wrong command can leave
 the earbuds unresponsive or drain the battery.
