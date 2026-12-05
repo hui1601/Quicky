@@ -183,13 +183,13 @@ WuQi status handling, ZR DSP output, and real remote link loss.
 
 This is a hobby project, not a product. Most of the code was written by AI
 coding agents. A human was supposed to review it. Where did they go? Probably
-writing this paragraph.
+writing this paragraph. This is the review.
 
 The code talks to consumer hardware over undocumented protocols. When it works,
 that is a pleasant coincidence. When it does not, that is the expected behavior.
 The author accepts no liability for anything it does or fails to do and claims
-no rights regarding its functionality — not out of generosity, but because most
-of the functionality is still theoretical.
+no rights regarding its functionality — not out of generosity, but because there
+is not much functionality to claim.
 
 QCY has not approved, funded, or likely noticed this project. We have not
 received a takedown notice from QCY yet, so it is probably fine. Probably?
