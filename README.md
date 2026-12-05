@@ -191,8 +191,8 @@ The author accepts no liability for anything it does or fails to do and claims
 no rights regarding its functionality — not out of generosity, but because most
 of the functionality is still theoretical.
 
-QCY has not approved, funded, or likely noticed this project. Nobody has
-complained, which is the closest thing to approval this project has received.
+QCY has not approved, funded, or likely noticed this project. We have not
+received a takedown notice from QCY yet, so it is probably fine. Probably?
 QCY and its product names belong to their respective owners.
 
 Maintenance continues while the author is interested. After that, repository
