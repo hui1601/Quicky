@@ -59,6 +59,15 @@ const (
 	EventEQRight          = response.EventEQRight
 	EventInEarSensitivity = response.EventInEarSensitivity
 	EventGameConfig       = response.EventGameConfig
+	EventHearingProtect   = response.EventHearingProtect
+	EventJLEQ             = response.EventJLEQ
+	EventJLAncGain        = response.EventJLAncGain
+
+	EventEQCharacteristic = response.EventEQCharacteristic
+	EventRawNotification  = response.EventRawNotification
+	EventUnsupported      = response.EventUnsupported
+	EventConnected        = response.EventConnected
+	EventDisconnected     = response.EventDisconnected
 )
 
 type Event struct {
@@ -67,15 +76,19 @@ type Event struct {
 	Raw    []byte
 	Parsed any
 	Error  error
+	// Characteristic is the source UUID for raw characteristic reads and
+	// notifications (0x000B EQ, 0x000D key function, 0x1002 notify, 0x2002).
+	Characteristic string
 }
 
 func fromInternalEvent(ev response.Event) Event {
 	return Event{
-		Type:   ev.Type,
-		CmdID:  ev.CmdID,
-		Raw:    ev.Raw,
-		Parsed: ev.Parsed,
-		Error:  ev.Error,
+		Type:           ev.Type,
+		CmdID:          ev.CmdID,
+		Raw:            ev.Raw,
+		Parsed:         ev.Parsed,
+		Error:          ev.Error,
+		Characteristic: ev.Characteristic,
 	}
 }
 
@@ -92,3 +105,9 @@ type LEDEffect = response.LEDEffect
 type Alarm = response.Alarm
 type MusicStatus = response.MusicStatus
 type MusicInfoResult = response.MusicInfoResult
+type ParametricEQ = response.ParametricEQ
+type ParametricEQBand = response.ParametricBand
+type EQCharacteristic = response.EQCharacteristic
+type ANCWear = response.ANCWear
+type JLEQ = response.JLEQ
+type JLNoiseMode = response.JLNoiseMode

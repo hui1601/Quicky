@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Quicky — QCY earbuds</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">Q</span>
+      <div>
+        <h1>Quicky</h1>
+        <p>QCY earbuds control</p>
+      </div>
+    </div>
+    <div class="conn-pill" id="connPill" role="status" aria-live="polite">
+      <span class="dot" id="statusDot" data-status="idle" aria-hidden="true"></span>
+      <span id="statusText">Idle</span>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" role="alert" hidden>
+    <span class="banner-icon" aria-hidden="true">!</span>
+    <span id="bannerText"></span>
+  </div>
+
+  <main id="main" class="layout">
+    <section class="panel scan-panel" aria-labelledby="scanTitle">
+      <div class="panel-head">
+        <h2 id="scanTitle">Devices</h2>
+        <div class="btn-row">
+          <button id="scanBtn" class="primary" type="button">Scan</button>
+          <button id="stopBtn" class="secondary" type="button" hidden>Stop</button>
+        </div>
+      </div>
+      <p class="hint" id="scanHint">Start a scan to find nearby QCY earbuds.</p>
+      <ul class="scan-list" id="scanList" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel dashboard" aria-labelledby="dashTitle">
+      <div class="panel-head">
+        <h2 id="dashTitle">Dashboard</h2>
+        <div class="btn-row">
+          <button id="disconnectBtn" class="secondary" type="button" disabled>Disconnect</button>
+          <button id="refreshBtn" class="secondary" type="button" disabled>Refresh</button>
+        </div>
+      </div>
+
+      <div class="device-meta" id="deviceMeta">
+        <p class="empty">No device connected.</p>
+      </div>
+
+      <div class="battery-grid" id="batteryGrid" aria-label="Battery levels"></div>
+
+      <div class="versions" id="versions" aria-label="Firmware versions"></div>
+    </section>
+
+    <section class="panel controls" aria-labelledby="controlsTitle">
+      <div class="panel-head">
+        <h2 id="controlsTitle">Controls</h2>
+      </div>
+
+      <div class="control-block" id="noiseBlock">
+        <div class="control-head">
+          <h3>Noise control</h3>
+          <span class="badge" id="ancBadge">—</span>
+        </div>
+        <div class="segmented" role="group" aria-label="Noise control mode" id="ancGroup">
+          <button type="button" data-mode="off" aria-pressed="false">Off</button>
+          <button type="button" data-mode="anc" aria-pressed="false">ANC</button>
+          <button type="button" data-mode="outdoor" aria-pressed="false">Outdoor</button>
+          <button type="button" data-mode="transparency" aria-pressed="false">Transparency</button>
+        </div>
+
+        <div class="custom-anc">
+          <label for="ancScene">Custom scene</label>
+          <div class="inline">
+            <select id="ancScene">
+              <option value="silent">Silent</option>
+              <option value="working">Working</option>
+              <option value="noisy">Noisy</option>
+              <option value="transparency">Transparency</option>
+            </select>
+            <button id="ancApply" class="secondary" type="button">Apply</button>
+          </div>
+          <label for="ancLevel">Level <output id="ancLevelOut" for="ancLevel">2</output></label>
+          <input id="ancLevel" type="range" min="1" max="3" step="1" value="2">
+          <label for="ancDepth">Depth <output id="ancDepthOut" for="ancDepth">0</output></label>
+          <input id="ancDepth" type="range" min="0" max="254" step="1" value="0">
+        </div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-head">
+          <h3 id="latencyLabel">Game mode</h3>
+          <button id="latencyToggle" class="switch" type="button" role="switch"
+                  aria-checked="false" aria-labelledby="latencyLabel">
+            <span class="knob" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="hint">Low-latency mode for gaming.</p>
+      </div>
+
+      <div class="control-block">
+        <div class="control-head">
+          <h3>Volume</h3>
+          <button id="volumeSend" class="secondary" type="button">Send</button>
+        </div>
+        <label for="volLeft">Left <output id="volLeftOut" for="volLeft">50</output></label>
+        <input id="volLeft" type="range" min="0" max="100" step="1" value="50">
+        <label for="volRight">Right <output id="volRightOut" for="volRight">50</output></label>
+        <input id="volRight" type="range" min="0" max="100" step="1" value="50">
+        <p class="hint">Levels are sent when you release a slider.</p>
+      </div>
+
+      <div class="control-block">
+        <div class="control-head">
+          <h3>Device name</h3>
+        </div>
+        <div class="inline">
+          <label class="sr-only" for="renameInput">New device name</label>
+          <input id="renameInput" type="text" maxlength="30" placeholder="Earbuds name" autocomplete="off">
+          <button id="renameBtn" class="secondary" type="button">Rename</button>
+        </div>
+      </div>
+
+      <div class="control-block danger-zone">
+        <div class="control-head">
+          <h3>Reset</h3>
+          <button id="resetBtn" class="danger" type="button">Reset to defaults</button>
+        </div>
+        <p class="hint">Restores factory tuning. This cannot be undone.</p>
+      </div>
+    </section>
+
+    <section class="panel log-panel" aria-labelledby="logTitle">
+      <div class="panel-head">
+        <h2 id="logTitle">Event log</h2>
+        <span class="badge" id="logCount">0</span>
+      </div>
+      <ol class="event-log" id="eventLog" aria-live="polite"></ol>
+    </section>
+  </main>
+
+  <dialog id="resetDialog" aria-labelledby="resetTitle">
+    <form method="dialog">
+      <h2 id="resetTitle">Reset earbuds?</h2>
+      <p>This sends the reset-to-defaults command. Your saved settings on the earbuds may be cleared.</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary" type="submit">Cancel</button>
+        <button value="confirm" class="danger" type="submit">Reset</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

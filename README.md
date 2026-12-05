@@ -2,54 +2,96 @@
 
 [English](README.md) | [한국어](README.ko.md)
 
-Go library for controlling QCY Bluetooth earphones on Linux via BLE GATT.
+A Go library and three frontends for controlling QCY Bluetooth earbuds on Linux
+over BLE GATT. It implements the standard QCY service, the JL/JL-NEW RCSP
+dialects, ZR payloads, BES/H4 EQ, and the WuQi SoundProtocol3936 fallback, with
+packet codecs aligned to the reference Android client.
 
-> **Proof of concept.** No guarantee it will work properly. Use at your own risk.
+> **Status: codec parity, not hardware validation.** No QCY hardware is attached
+> in this repository. Packet/framing behavior is unit-tested; live BLE behavior
+> on real earbuds is still unverified. Use at your own risk.
 
-## Install
+## Frontends
+
+| Frontend | Binary | What it is | Run |
+|---|---|---|---|
+| CLI | `quicky` | One command per connection; scan, diagnostics, full command surface | `go build -o quicky ./cmd/quicky` |
+| TUI | `quicky-tui` | Keyboard-driven Bubble Tea console with six screens | `go build -o quicky-tui ./cmd/quicky-tui` |
+| GUI | `quicky-gui` | Local web app on `127.0.0.1:8787` with JSON API + SSE | `go build -o quicky-gui ./cmd/quicky-gui` |
+
+Install the CLI directly:
 
 ```bash
-go get github.com/hui1601/Quicky
+go install github.com/hui1601/Quicky/cmd/quicky@latest
 ```
 
-Requires BlueZ on Linux.
+Requires Go 1.23.1+ and BlueZ on Linux. The process needs access to the system
+D-Bus and Bluetooth adapter (typically the `bluetooth` group or root).
 
-## Usage
+## Quick start
 
-### Scanning for Devices
+```bash
+# Scan for nearby QCY advertisements
+quicky scan --timeout 15s
 
-```go
-package main
+# Connect, read battery/firmware, set ANC and volume
+quicky device AA:BB:CC:DD:EE:FF info
+quicky device AA:BB:CC:DD:EE:FF anc anc
+quicky device AA:BB:CC:DD:EE:FF volume 70
 
-import (
-	"fmt"
+# TUI
+go run ./cmd/quicky-tui --device AA:BB:CC:DD:EE:FF
 
-	quicky "github.com/hui1601/Quicky/lib"
-)
-
-func main() {
-	scanner := quicky.NewScanner()
-	scanner.Scan(func(result quicky.ScanResult) {
-		fmt.Printf("Found: %s (RSSI: %d)\n", result.Address.String(), result.RSSI)
-		if result.Advertisement != nil {
-			fmt.Printf("  Battery: L=%d%% R=%d%% Box=%d%%\n",
-				result.Advertisement.LeftBattery,
-				result.Advertisement.RightBattery,
-				result.Advertisement.BoxBattery)
-			fmt.Printf("  Control MAC: %s\n", result.Advertisement.ControlMAC)
-			
-			if product, ok := result.GetProductInfo(); ok {
-				fmt.Printf("  Model: %s\n", product.Title)
-				if product.Features.ANC != nil {
-					fmt.Printf("    ANC: %d modes\n", len(product.Features.ANC.Modes))
-				}
-			}
-		}
-	})
-}
+# GUI (opens http://127.0.0.1:8787)
+go run ./cmd/quicky-gui
 ```
 
-### Connecting and Controlling
+Vendor overrides are available when automatic routing is not enough:
+
+```bash
+quicky device --vendor jl-new AA:BB:CC:DD:EE:FF info
+```
+
+## Features
+
+- **Discovery** — company ID `0x521C`, battery/charging (including models that
+  hide the box slot), control/other MACs, vendor routing, duplicated-advert
+  suppression.
+- **Vendors** — STANDARD (`0xA001`), JL / JL-NEW (RCSP tunnel and ADV dialects),
+  ZR (raw EQ/key/time payloads), BES (standard service plus H4 EQ), WuQi
+  (SoundProtocol3936, including the `0x7033` fallback).
+- **Commands** — ANC (`0x0C`/`0x17`), volume, wearing/ear-tip fit, power manager,
+  LED, music/alarm, spatial audio, LDAC, key mappings, time sync, and raw
+  command/characteristic I/O.
+- **EQ** — parametric v1 (`0x20`) and v2 (`0x22`/`0x46`/`0x47`) writes with the
+  reference app’s rounding, sorting and 20-band cap; raw `0x000B` writes; the
+  125/127-byte BES H4 codec.
+- **Connection lifecycle** — two connect attempts within 40 s, serialized GATT
+  operations with per-command coalescing, all notify/indicate characteristics,
+  negotiated MTU reporting, and exactly one `EventConnected`/`EventDisconnected`
+  per transition, including remote link loss.
+- **Catalog** — 248 embedded products keyed by advertisement vendor ID, including
+  vendor type and EQ protocol metadata.
+
+## Architecture at a glance
+
+```
+cmd/quicky   cmd/quicky-tui   cmd/quicky-gui
+      \            |             /
+       +--------> lib <---------+        public façade
+                    |
+              internal/device           BlueZ transport, clients, queue
+              /              \
+   internal/protocol/*   internal/command + internal/response
+      JL/WuQi/ZR             QCY builders + typed parsing
+```
+
+The library never imports a frontend. Frontends use only `lib`, and probe
+capabilities (`SupportsParametricEQ`, `SupportsRawGATT`, `HasWuqiChannel`,
+`MTU`) instead of switching on vendor strings. See
+[docs/architecture.md](docs/architecture.md) for transport/lifecycle details.
+
+## Library example
 
 ```go
 package main
@@ -63,42 +105,92 @@ import (
 )
 
 func main() {
-	client, _ := quicky.New("AA:BB:CC:DD:EE:FF")
-
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	client, err := quicky.NewWithVendor("AA:BB:CC:DD:EE:FF", quicky.VendorStandard)
+	if err != nil {
+		panic(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
 	defer cancel()
-	client.Connect(ctx)
+	if err := client.Connect(ctx); err != nil {
+		panic(err)
+	}
 	defer client.Disconnect()
 
-	battery, _ := client.ReadBattery()
-	fmt.Printf("Battery: L=%d%% R=%d%% Box=%d%%\n",
-		battery.Left.Level, battery.Right.Level, battery.Box.Level)
+	go func() {
+		for ev := range client.Events() {
+			if ev.Type == quicky.EventDisconnected {
+				return
+			}
+			fmt.Printf("event cmd=0x%02X raw=%X\n", ev.CmdID, ev.Raw)
+		}
+	}()
 
-	client.SetNoiseCancelMode(quicky.NoiseCancelANC)
-	client.SetLowLatency(true)
-	client.SetVolume(80, 80)
+	_ = client.SetNoiseCancelMode(quicky.NoiseCancelANC)
+	battery, err := client.ReadBattery()
+	if err == nil {
+		fmt.Printf("L=%d%% R=%d%% case=%d%%\n",
+			battery.Left.Level, battery.Right.Level, battery.Case.Level)
+	}
 }
 ```
 
-### Receiving Events
+`NewFromScan(result)` selects the vendor dialect from a scan result. The
+library also exposes raw GATT reads/writes, state/settings/EQ/key reads,
+parametric and BES EQ helpers, and WuQi sound-command helpers. Existing
+`New`/`NewWithVendor` calls remain source-compatible.
 
-```go
-go func() {
-	for ev := range client.Events() {
-		fmt.Printf("Event: type=%d cmdID=0x%02x\n", ev.Type, ev.CmdID)
-	}
-}()
+## Testing
+
+```bash
+gofmt -l cmd internal lib
+go build ./...
+go vet ./...
+go test -count=1 ./...
+go test -race -count=1 ./internal/gui ./internal/tui
+go run ./cmd/quicky help
+go run ./cmd/quicky-tui --snapshot
 ```
 
-## Features
-
-- **Discovery** — Scan for QCY devices via BLE manufacturer data (CompanyID `0x521c`), parse battery levels, charging state, and MAC addresses from advertisements
-- **Model identification** — Embedded product database (199 models) maps vendorId to model name and supported features (ANC, EQ, etc.)
-- **40+ commands** — Noise cancellation, EQ (v1/v2/per-channel), key function mapping, LED effects, spatial audio, wearing detection, alarms, music control, and more
-- **Event stream** — Async notification handling with typed event parsing
-- **Direct reads** — Battery and firmware version via characteristic reads
+Hardware-free tests cover standard packet builders/parsers, EQ v1/v2/BES codecs,
+JL RCSP/ADV frames, WuQi framing/checksums, ZR layout/coefficients,
+manufacturer data/MAC scrambling, vendor detection, the product catalog,
+transport queues/events, and remote-disconnect state transitions.
 
 ## Documentation
 
-- [Protocol Reference](docs/protocol.md)
-- [GATT Service UUIDs](docs/service.md)
+- [CLI reference](docs/cli.md) — all commands, flags, exit codes, examples
+- [TUI guide](docs/tui.md) — screens, keybindings, lifecycle
+- [GUI guide](docs/gui.md) — flags, panels, HTTP API, SSE, security
+- [Architecture](docs/architecture.md) — package map, transport, vendor routing
+- [Protocol reference](docs/protocol.md) — wire formats and commands
+- [GATT services](docs/service.md) — characteristic UUIDs
+- [Verification report](VERIFICATION_REPORT.md) — what is tested vs. unverified
+
+## Hardware status
+
+Implemented and unit-tested from the reference Android client: framing, command
+payloads, EQ codecs, checksums and parser behavior. Not yet verified on real
+hardware: actual ATT write selection, CCCD/notify results, MTU negotiation,
+firmware acceptance of commands/EQ, JL fragmentation, WuQi status handling, ZR
+DSP output, and real remote link loss.
+
+## Disclaimer
+
+This is an independent reverse-engineering hobby project. It is not affiliated
+with QCY, not endorsed by QCY, and QCY probably wishes it weren't associated
+with it at all.
+
+Most of the code was written by AI coding agents with only a light dusting of
+human review, so quality ranges from "surprisingly fine" to "why is this even
+here?" It speaks undocumented BLE protocols to real consumer hardware. It may
+not work at all, may behave differently per firmware version, and could brick
+your earbuds, drain their batteries, or make you miss an alarm.
+
+Nothing here has been validated on actual hardware; passing codec and build
+tests proves the code compiles, not that your earbuds will listen.
+
+No warranty, no liability, no claimed rights regarding its functionality. You
+use it at your own risk.
+
+Maintenance is best-effort and may stall whenever the author isn't actively
+using QCY earbuds.

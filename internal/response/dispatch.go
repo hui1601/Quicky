@@ -3,6 +3,8 @@ package response
 import "strings"
 
 // EventType represents the type of notification received from the device.
+// For parsed command blocks it is the command ID itself; synthetic values
+// below 0xF0 report connection and raw-characteristic activity.
 type EventType byte
 
 const (
@@ -27,6 +29,7 @@ const (
 	EventANCSetting       EventType = 0x17
 	EventRename           EventType = 0x18
 	EventAudioLang        EventType = 0x19
+	EventHearingProtect   EventType = 0x26 // synthetic opcode for WuQi hearing protection
 	EventToneVolume       EventType = 0x1D
 	EventTakePhoto        EventType = 0x1E
 	EventStandby          EventType = 0x1F
@@ -60,18 +63,31 @@ const (
 	EventEQRight          EventType = 0x47
 	EventInEarSensitivity EventType = 0x48
 	EventGameConfig       EventType = 0x4A
+	EventJLEQ             EventType = 0xA1 // JL native EQ read (synthetic)
+	EventJLAncGain        EventType = 0xA2 // JL ADV noise-mode register (synthetic)
+
+	// Synthetic transport events, outside the 8-bit command space used by
+	// QCY/JL payloads.
+	EventEQCharacteristic EventType = 0xF9
+	EventRawNotification  EventType = 0xFA
+	EventUnsupported      EventType = 0xFB
+	EventConnected        EventType = 0xFC
+	EventDisconnected     EventType = 0xFD
 )
 
 // Event represents a parsed notification from the device.
 type Event struct {
-	Type   EventType
-	CmdID  byte
-	Raw    []byte // raw parameter bytes (copy)
-	Parsed any    // typed parsed value or nil
-	Error  error  // parsing error, if any
+	Type           EventType
+	CmdID          byte
+	Raw            []byte // raw parameter bytes (copy)
+	Parsed         any    // typed parsed value or nil
+	Error          error  // parsing error, if any
+	Characteristic string // source characteristic UUID for raw reads/notifications
 }
 
 // Dispatch parses a command ID and its parameters into a typed Event.
+// Unknown command IDs are never discarded: they are surfaced with their
+// command ID and raw parameter bytes.
 func Dispatch(cmdID byte, params []byte) Event {
 	raw := make([]byte, len(params))
 	copy(raw, params)
@@ -107,13 +123,16 @@ func Dispatch(cmdID byte, params []byte) Event {
 	case 0x11:
 		v, err := ParseEarTipFit(params)
 		ev.Parsed, ev.Error = v, err
+	case 0x29:
+		v, err := ParseANCWear(params)
+		ev.Parsed, ev.Error = v, err
 	case 0x20:
+		// Parsed stays the legacy fixed-point EQParams because existing
+		// frontends consume that contract; ParseParametricEQ exposes the
+		// float/band-type form.
 		v, err := ParseEQV1(params)
 		ev.Parsed, ev.Error = v, err
-	case 0x22:
-		v, err := ParseEQV2(params)
-		ev.Parsed, ev.Error = v, err
-	case 0x46, 0x47: // EQ left/right channels use v2 format
+	case 0x22, 0x46, 0x47:
 		v, err := ParseEQV2(params)
 		ev.Parsed, ev.Error = v, err
 	case 0x2B:
@@ -138,44 +157,12 @@ func Dispatch(cmdID byte, params []byte) Event {
 	case 0x19: // audio language
 		ev.Parsed = strings.TrimRight(string(params), "\x00")
 
-	case 0x28, 0x29: // ANC result/wear — variable-length raw
-		ev.Parsed = raw
-
-	case 0x01, 0x02, 0x03, // reset/clear/factory (ack)
-		0x04, // music control
-		0x05, // light flash
-		0x06, // in-ear test
-		0x07, // noise value
-		0x09, // low latency
-		0x0A, // monitoring
-		0x0C, // noise cancel mode
-		0x0D, // test mode
-		0x10, // sleep mode
-		0x12, // LED mode
-		0x16, // sound balance
-		0x1E, // take photo
-		0x1F, // standby
-		0x23, // LDAC
-		0x27, // adaptive EQ
-		0x2D, // spatial audio
-		0x2E, // music mode
-		0x32, // env adaptation
-		0x34, // TWS enable
-		0x35, // LED switch
-		0x37, // play mode
-		0x39, // focus mode
-		0x3D, // tone play
-		0x43, // AI
-		0x44, // max EQ count
-		0x45, // custom EQ test
-		0x48, // in-ear sensitivity
-		0x4A: // game config
-		if len(params) >= 1 {
+	default:
+		// The app's default DataBean keeps a single byte as a value and any
+		// longer payload as raw hex; preserve both possibilities.
+		if len(params) == 1 {
 			ev.Parsed = params[0]
 		}
-
-	default:
-		ev.Type = EventUnknown
 	}
 
 	return ev

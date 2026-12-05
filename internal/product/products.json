@@ -128,7 +128,8 @@
         }
       ],
       "find_earphone": true
-    }
+    },
+    "vendorType": "standard"
   },
   "18301": {
     "vendorId": 18301,
@@ -197,7 +198,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "32883": {
     "vendorId": 32883,
@@ -327,7 +329,8 @@
           "cmd": "03"
         }
       ]
-    }
+    },
+    "vendorType": "jl_new"
   },
   "16764": {
     "vendorId": 16764,
@@ -444,8 +447,65 @@
           "cmdid": null,
           "cmd": "02"
         }
-      ]
-    }
+      ],
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          },
+          {
+            "name": "Touch four times",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          }
+        ]
+      }
+    },
+    "vendorType": "jl"
   },
   "19798": {
     "vendorId": 19798,
@@ -570,7 +630,8 @@
         }
       ],
       "find_earphone": true
-    }
+    },
+    "vendorType": "standard"
   },
   "19802": {
     "vendorId": 19802,
@@ -689,7 +750,8 @@
         }
       ],
       "find_earphone": true
-    }
+    },
+    "vendorType": "standard"
   },
   "19071": {
     "vendorId": 19071,
@@ -746,7 +808,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "16763": {
     "vendorId": 16763,
@@ -870,7 +933,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "6520": {
     "vendorId": 6520,
@@ -927,7 +991,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19799": {
     "vendorId": 19799,
@@ -1058,7 +1123,8 @@
         }
       ],
       "find_earphone": true
-    }
+    },
+    "vendorType": "standard"
   },
   "19801": {
     "vendorId": 19801,
@@ -1189,7 +1255,8 @@
         }
       ],
       "find_earphone": true
-    }
+    },
+    "vendorType": "standard"
   },
   "19796": {
     "vendorId": 19796,
@@ -1307,7 +1374,8 @@
         }
       ],
       "find_earphone": true
-    }
+    },
+    "vendorType": "standard"
   },
   "19795": {
     "vendorId": 19795,
@@ -1422,7 +1490,8 @@
         }
       ],
       "find_earphone": true
-    }
+    },
+    "vendorType": "standard"
   },
   "16761": {
     "vendorId": 16761,
@@ -1479,7 +1548,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "32882": {
     "vendorId": 32882,
@@ -1608,7 +1678,8 @@
           "cmd": "03"
         }
       ]
-    }
+    },
+    "vendorType": "jl_new"
   },
   "18300": {
     "vendorId": 18300,
@@ -1731,7 +1802,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "23160": {
     "vendorId": 23160,
@@ -1794,7 +1866,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "6514": {
     "vendorId": 6514,
@@ -1851,7 +1924,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19791": {
     "vendorId": 19791,
@@ -1971,7 +2045,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19783": {
     "vendorId": 19783,
@@ -2129,7 +2204,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "16758": {
     "vendorId": 16758,
@@ -2214,7 +2290,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "23157": {
     "vendorId": 23157,
@@ -2271,7 +2348,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "16762": {
     "vendorId": 16762,
@@ -2356,7 +2434,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "32881": {
     "vendorId": 32881,
@@ -2486,7 +2565,8 @@
           "cmd": "03"
         }
       ]
-    }
+    },
+    "vendorType": "jl_new"
   },
   "32885": {
     "vendorId": 32885,
@@ -2616,7 +2696,8 @@
           "cmd": "03"
         }
       ]
-    }
+    },
+    "vendorType": "jl_new"
   },
   "32884": {
     "vendorId": 32884,
@@ -2745,8 +2826,65 @@
           "cmdid": null,
           "cmd": "03"
         }
-      ]
-    }
+      ],
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      }
+    },
+    "vendorType": "jl_new"
   },
   "16755": {
     "vendorId": 16755,
@@ -2857,7 +2995,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "16849": {
     "vendorId": 16849,
@@ -2879,7 +3018,8 @@
           "Rock",
           "Soft",
           "Classic"
-        ]
+        ],
+        "protocol": "bes0x20"
       },
       "anc": {
         "modes": [
@@ -2969,7 +3109,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "bes"
   },
   "16756": {
     "vendorId": 16756,
@@ -3027,7 +3168,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "16850": {
     "vendorId": 16850,
@@ -3049,7 +3191,8 @@
           "Rock",
           "Soft",
           "Classic"
-        ]
+        ],
+        "protocol": "bes0x20"
       },
       "anc": {
         "modes": [
@@ -3139,7 +3282,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "bes"
   },
   "16757": {
     "vendorId": 16757,
@@ -3250,7 +3394,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19786": {
     "vendorId": 19786,
@@ -3426,7 +3571,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "23155": {
     "vendorId": 23155,
@@ -3489,7 +3635,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "16759": {
     "vendorId": 16759,
@@ -3613,7 +3760,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "16760": {
     "vendorId": 16760,
@@ -3724,7 +3872,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19790": {
     "vendorId": 19790,
@@ -3900,7 +4049,8 @@
         }
       ],
       "find_earphone": true
-    }
+    },
+    "vendorType": "standard"
   },
   "4583": {
     "vendorId": 4583,
@@ -3994,14 +4144,16 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "23875": {
     "vendorId": 23875,
     "title": "CT03",
     "subTitle": "CT03",
     "category": "earphones",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "standard"
   },
   "16818": {
     "vendorId": 16818,
@@ -4057,7 +4209,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "23874": {
     "vendorId": 23874,
@@ -4254,7 +4407,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "23879": {
     "vendorId": 23879,
@@ -4451,7 +4605,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "23873": {
     "vendorId": 23873,
@@ -4627,7 +4782,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "23878": {
     "vendorId": 23878,
@@ -4803,7 +4959,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "23872": {
     "vendorId": 23872,
@@ -5000,7 +5157,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "23877": {
     "vendorId": 23877,
@@ -5197,7 +5355,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "16737": {
     "vendorId": 16737,
@@ -5253,7 +5412,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "18809": {
     "vendorId": 18809,
@@ -5310,7 +5470,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19397": {
     "vendorId": 19397,
@@ -5396,7 +5557,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19396": {
     "vendorId": 19396,
@@ -5493,7 +5655,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19393": {
     "vendorId": 19393,
@@ -5590,7 +5753,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19921": {
     "vendorId": 19921,
@@ -5700,7 +5864,8 @@
         }
       ],
       "find_earphone": true
-    }
+    },
+    "vendorType": "bes"
   },
   "19394": {
     "vendorId": 19394,
@@ -5786,7 +5951,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19780": {
     "vendorId": 19780,
@@ -5843,7 +6009,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "4579": {
     "vendorId": 4579,
@@ -5900,7 +6067,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19785": {
     "vendorId": 19785,
@@ -6081,7 +6249,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "23159": {
     "vendorId": 23159,
@@ -6145,7 +6314,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18293": {
     "vendorId": 18293,
@@ -6208,7 +6378,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "4580": {
     "vendorId": 4580,
@@ -6265,7 +6436,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "4581": {
     "vendorId": 4581,
@@ -6322,7 +6494,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "23154": {
     "vendorId": 23154,
@@ -6386,7 +6559,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "6517": {
     "vendorId": 6517,
@@ -6443,7 +6617,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19794": {
     "vendorId": 19794,
@@ -6558,7 +6733,8 @@
         }
       ],
       "find_earphone": true
-    }
+    },
+    "vendorType": "standard"
   },
   "18296": {
     "vendorId": 18296,
@@ -6633,7 +6809,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18297": {
     "vendorId": 18297,
@@ -6723,7 +6900,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18299": {
     "vendorId": 18299,
@@ -6792,7 +6970,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18302": {
     "vendorId": 18302,
@@ -6882,7 +7061,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18303": {
     "vendorId": 18303,
@@ -6957,21 +7137,24 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18814": {
     "vendorId": 18814,
     "title": "QCY Ailypods Neo",
     "subTitle": "QCY Ailypods Neo",
     "category": "earphones",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "jl"
   },
   "18812": {
     "vendorId": 18812,
     "title": "QCY Ailypods Neo",
     "subTitle": "QCY Ailypods Neo",
     "category": "earphones",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "jl"
   },
   "19777": {
     "vendorId": 19777,
@@ -7120,7 +7303,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "6513": {
     "vendorId": 6513,
@@ -7177,7 +7361,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19779": {
     "vendorId": 19779,
@@ -7335,14 +7520,16 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "6577": {
     "vendorId": 6577,
     "title": "QCY AilyPodsBuds Lite",
     "subTitle": "QCY AilyPodsBuds Lite",
     "category": "earphones",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "standard"
   },
   "19784": {
     "vendorId": 19784,
@@ -7475,7 +7662,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19787": {
     "vendorId": 19787,
@@ -7620,7 +7808,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19788": {
     "vendorId": 19788,
@@ -7753,7 +7942,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19789": {
     "vendorId": 19789,
@@ -7898,7 +8088,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "6518": {
     "vendorId": 6518,
@@ -7955,7 +8146,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "6519": {
     "vendorId": 6519,
@@ -8012,7 +8204,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "23156": {
     "vendorId": 23156,
@@ -8075,7 +8268,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "6515": {
     "vendorId": 6515,
@@ -8132,7 +8326,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "6516": {
     "vendorId": 6516,
@@ -8189,7 +8384,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19778": {
     "vendorId": 19778,
@@ -8338,7 +8534,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19782": {
     "vendorId": 19782,
@@ -8395,7 +8592,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "18806": {
     "vendorId": 18806,
@@ -8446,7 +8644,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19313": {
     "vendorId": 19313,
@@ -8497,7 +8696,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "16738": {
     "vendorId": 16738,
@@ -8553,7 +8753,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "18804": {
     "vendorId": 18804,
@@ -8603,7 +8804,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18961": {
     "vendorId": 18961,
@@ -8684,14 +8886,16 @@
           "cmd": "FF020100"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19220": {
     "vendorId": 19220,
     "title": "T18",
     "subTitle": "QCY-T18",
     "category": "earphones",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "standard"
   },
   "19065": {
     "vendorId": 19065,
@@ -8741,7 +8945,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19572": {
     "vendorId": 19572,
@@ -8792,7 +8997,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19575": {
     "vendorId": 19575,
@@ -8843,7 +9049,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18802": {
     "vendorId": 18802,
@@ -8888,7 +9095,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19219": {
     "vendorId": 19219,
@@ -8974,7 +9182,8 @@
           "cmd": "FF020100"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "18801": {
     "vendorId": 18801,
@@ -9019,7 +9228,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19218": {
     "vendorId": 19218,
@@ -9098,7 +9308,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "18290": {
     "vendorId": 18290,
@@ -9157,7 +9368,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19059": {
     "vendorId": 19059,
@@ -9208,7 +9420,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18815": {
     "vendorId": 18815,
@@ -9271,7 +9484,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19069": {
     "vendorId": 19069,
@@ -9322,7 +9536,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19866": {
     "vendorId": 19866,
@@ -9373,7 +9588,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "zr"
   },
   "19068": {
     "vendorId": 19068,
@@ -9424,7 +9640,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18294": {
     "vendorId": 18294,
@@ -9487,7 +9704,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "23153": {
     "vendorId": 23153,
@@ -9550,7 +9768,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "22897": {
     "vendorId": 22897,
@@ -9613,7 +9832,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18295": {
     "vendorId": 18295,
@@ -9676,7 +9896,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "23158": {
     "vendorId": 23158,
@@ -9739,7 +9960,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19058": {
     "vendorId": 19058,
@@ -9784,7 +10006,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19570": {
     "vendorId": 19570,
@@ -9829,7 +10052,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19908": {
     "vendorId": 19908,
@@ -9902,7 +10126,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19846": {
     "vendorId": 19846,
@@ -9947,7 +10172,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19865": {
     "vendorId": 19865,
@@ -10020,7 +10246,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "zr"
   },
   "18298": {
     "vendorId": 18298,
@@ -10143,7 +10370,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19906": {
     "vendorId": 19906,
@@ -10222,11 +10450,12 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19735": {
     "vendorId": 19735,
-    "title": "T11S",
+    "title": "QCY-QT11S",
     "subTitle": "QCY-QT11S",
     "category": "earphones",
     "modelId": 21020,
@@ -10314,7 +10543,8 @@
           "cmd": "FF020100"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19909": {
     "vendorId": 19909,
@@ -10393,7 +10623,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19905": {
     "vendorId": 19905,
@@ -10464,7 +10695,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19732": {
     "vendorId": 19732,
@@ -10503,7 +10735,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19861": {
     "vendorId": 19861,
@@ -10542,7 +10775,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "zr"
   },
   "19764": {
     "vendorId": 19764,
@@ -10581,7 +10815,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19857": {
     "vendorId": 19857,
@@ -10626,7 +10861,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "zr"
   },
   "19067": {
     "vendorId": 19067,
@@ -10677,7 +10913,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19064": {
     "vendorId": 19064,
@@ -10728,7 +10965,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19061": {
     "vendorId": 19061,
@@ -10779,7 +11017,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19826": {
     "vendorId": 19826,
@@ -10824,12 +11063,13 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19889": {
     "vendorId": 19889,
-    "title": "T8",
-    "subTitle": "QCY-T8",
+    "title": "QCY Crossky C20",
+    "subTitle": "QCY Crossky C20",
     "category": "earphones",
     "modelId": 21020,
     "features": {
@@ -10868,8 +11108,57 @@
           "cmdid": null,
           "cmd": "02"
         }
-      ]
-    }
+      ],
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          }
+        ]
+      },
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      }
+    },
+    "vendorType": "standard"
   },
   "19569": {
     "vendorId": 19569,
@@ -10920,7 +11209,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19574": {
     "vendorId": 19574,
@@ -10971,7 +11261,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19842": {
     "vendorId": 19842,
@@ -11050,7 +11341,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19576": {
     "vendorId": 19576,
@@ -11101,7 +11393,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19859": {
     "vendorId": 19859,
@@ -11152,7 +11445,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "zr"
   },
   "19060": {
     "vendorId": 19060,
@@ -11203,7 +11497,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19841": {
     "vendorId": 19841,
@@ -11254,7 +11549,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19825": {
     "vendorId": 19825,
@@ -11299,7 +11595,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19573": {
     "vendorId": 19573,
@@ -11350,7 +11647,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19858": {
     "vendorId": 19858,
@@ -11401,7 +11699,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "zr"
   },
   "19747": {
     "vendorId": 19747,
@@ -11446,7 +11745,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19765": {
     "vendorId": 19765,
@@ -11491,7 +11791,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19063": {
     "vendorId": 19063,
@@ -11536,7 +11837,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19746": {
     "vendorId": 19746,
@@ -11587,7 +11889,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19749": {
     "vendorId": 19749,
@@ -11632,7 +11935,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19745": {
     "vendorId": 19745,
@@ -11683,7 +11987,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19571": {
     "vendorId": 19571,
@@ -11728,7 +12033,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19057": {
     "vendorId": 19057,
@@ -11773,7 +12079,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19761": {
     "vendorId": 19761,
@@ -11818,7 +12125,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19751": {
     "vendorId": 19751,
@@ -11863,7 +12171,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19733": {
     "vendorId": 19733,
@@ -11902,7 +12211,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19748": {
     "vendorId": 19748,
@@ -11947,7 +12257,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "18805": {
     "vendorId": 18805,
@@ -11991,7 +12302,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19863": {
     "vendorId": 19863,
@@ -12030,7 +12342,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "zr"
   },
   "18863": {
     "vendorId": 18863,
@@ -12069,7 +12382,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "18813": {
     "vendorId": 18813,
@@ -12114,7 +12428,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "16753": {
     "vendorId": 16753,
@@ -12161,7 +12476,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18811": {
     "vendorId": 18811,
@@ -12212,7 +12528,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18803": {
     "vendorId": 18803,
@@ -12256,7 +12573,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19489": {
     "vendorId": 19489,
@@ -12379,7 +12697,8 @@
           "cmd": "FF020200"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19873": {
     "vendorId": 19873,
@@ -12465,7 +12784,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19649": {
     "vendorId": 19649,
@@ -12568,7 +12888,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19730": {
     "vendorId": 19730,
@@ -12607,7 +12928,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19763": {
     "vendorId": 19763,
@@ -12646,7 +12968,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19860": {
     "vendorId": 19860,
@@ -12685,7 +13008,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "zr"
   },
   "4577": {
     "vendorId": 4577,
@@ -12742,7 +13066,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "4578": {
     "vendorId": 4578,
@@ -12799,7 +13124,8 @@
           "cmd": "FF020300"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "16754": {
     "vendorId": 16754,
@@ -12857,7 +13183,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18808": {
     "vendorId": 18808,
@@ -12908,7 +13235,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "18289": {
     "vendorId": 18289,
@@ -12967,7 +13295,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19221": {
     "vendorId": 19221,
@@ -13052,7 +13381,8 @@
           "cmd": "FF020100"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "18810": {
     "vendorId": 18810,
@@ -13103,7 +13433,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "jl"
   },
   "19762": {
     "vendorId": 19762,
@@ -13142,7 +13473,8 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "standard"
   },
   "19862": {
     "vendorId": 19862,
@@ -13181,202 +13513,5955 @@
           "cmd": "02"
         }
       ]
-    }
+    },
+    "vendorType": "zr"
   },
   "35825": {
     "vendorId": 35825,
     "title": "QCY Watch GTC",
     "subTitle": "WA22GTCA",
     "category": "wactchInfos",
-    "modelId": "2"
+    "modelId": "2",
+    "vendorType": "standard"
   },
   "35569": {
     "vendorId": 35569,
     "title": "QCY Watch GTS",
     "subTitle": "WA22GTSA",
     "category": "wactchInfos",
-    "modelId": "12"
+    "modelId": "12",
+    "vendorType": "standard"
   },
   "35826": {
     "vendorId": 35826,
     "title": "QCY SW300",
     "subTitle": "WA22GTCA",
     "category": "wactchInfos",
-    "modelId": "23"
+    "modelId": "23",
+    "vendorType": "standard"
   },
   "39665": {
     "vendorId": 39665,
     "title": "QCY Watch GTR",
     "subTitle": "Watch GTR",
     "category": "wactchInfos",
-    "modelId": "140"
+    "modelId": "140",
+    "vendorType": "standard"
   },
   "39666": {
     "vendorId": 39666,
     "title": "QCY Active GX",
     "subTitle": "WA24S12A",
     "category": "wactchInfos",
-    "modelId": "846"
+    "modelId": "846",
+    "vendorType": "standard"
   },
   "35572": {
     "vendorId": 35572,
     "title": "QCY Watch GTS",
     "subTitle": "WA22GTSA",
     "category": "wactchInfos",
-    "modelId": "117"
+    "modelId": "117",
+    "vendorType": "standard"
   },
   "35570": {
     "vendorId": 35570,
     "title": "QCY  GTS1080",
     "subTitle": "WA22GTSA",
     "category": "wactchInfos",
-    "modelId": "180"
+    "modelId": "180",
+    "vendorType": "standard"
   },
   "43761": {
     "vendorId": 43761,
     "title": "QCY Watch GT2",
     "subTitle": "WA23S3A",
     "category": "wactchInfos",
-    "modelId": "404"
+    "modelId": "404",
+    "vendorType": "standard"
   },
   "43762": {
     "vendorId": 43762,
     "title": "QCY Watch GS2",
     "subTitle": "Watch GS2",
     "category": "wactchInfos",
-    "modelId": "451"
+    "modelId": "451",
+    "vendorType": "standard"
   },
   "35573": {
     "vendorId": 35573,
     "title": "QCY Watch GS",
     "subTitle": "WA23S6A",
     "category": "wactchInfos",
-    "modelId": "304"
+    "modelId": "304",
+    "vendorType": "standard"
   },
   "35579": {
     "vendorId": 35579,
     "title": "QCY Watch GS",
     "subTitle": "WA23S6A",
     "category": "wactchInfos",
-    "modelId": "1076"
+    "modelId": "1076",
+    "vendorType": "standard"
   },
   "35578": {
     "vendorId": 35578,
     "title": "QCY GT PRO",
     "subTitle": "QCY GT PRO",
     "category": "wactchInfos",
-    "modelId": "1014"
+    "modelId": "1014",
+    "vendorType": "standard"
   },
   "35577": {
     "vendorId": 35577,
     "title": "QCY Watch GT",
     "subTitle": "WA23S8A",
     "category": "wactchInfos",
-    "modelId": "900"
+    "modelId": "900",
+    "vendorType": "standard"
   },
   "35574": {
     "vendorId": 35574,
     "title": "QCY Watch GT",
     "subTitle": "WA23S8A",
     "category": "wactchInfos",
-    "modelId": "354"
+    "modelId": "354",
+    "vendorType": "standard"
   },
   "35575": {
     "vendorId": 35575,
     "title": "QCY  VOICE",
     "subTitle": "QCY-VOICE",
     "category": "wactchInfos",
-    "modelId": "477"
+    "modelId": "477",
+    "vendorType": "standard"
   },
   "35576": {
     "vendorId": 35576,
     "title": "QCY GT PRO",
     "subTitle": "QCY GT PRO",
     "category": "wactchInfos",
-    "modelId": "502"
+    "modelId": "502",
+    "vendorType": "standard"
   },
   "43763": {
     "vendorId": 43763,
     "title": "QCY GT MAX",
     "subTitle": "QCY GT MAX",
     "category": "wactchInfos",
-    "modelId": "613"
+    "modelId": "613",
+    "vendorType": "standard"
   },
   "43764": {
     "vendorId": 43764,
     "title": "QCY GS MAX",
     "subTitle": "QCY GS MAX",
     "category": "wactchInfos",
-    "modelId": "637"
+    "modelId": "637",
+    "vendorType": "standard"
   },
   "47860": {
     "vendorId": 47860,
     "title": "QCY Active GT",
     "subTitle": "WA23S7A",
     "category": "wactchInfos",
-    "modelId": "732"
+    "modelId": "732",
+    "vendorType": "standard"
   },
   "36081": {
     "vendorId": 36081,
     "title": "QCY Watch Elite",
     "subTitle": "WA2358A",
     "category": "wactchInfos",
-    "modelId": "680"
+    "modelId": "680",
+    "vendorType": "standard"
   },
   "51953": {
     "vendorId": 51953,
     "title": "QCY Urban GS",
     "subTitle": "WA24S9A",
     "category": "wactchInfos",
-    "modelId": "786"
+    "modelId": "786",
+    "vendorType": "standard"
   },
   "36082": {
     "vendorId": 36082,
     "title": "QCY Watch Elite",
     "subTitle": "WA2358A",
     "category": "wactchInfos",
-    "modelId": "952"
+    "modelId": "952",
+    "vendorType": "standard"
   },
   "512": {
     "vendorId": 512,
     "title": "BR1",
     "subTitle": "BR1",
     "category": "accessory",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "jl"
   },
   "769": {
     "vendorId": 769,
     "title": "QCY SP300",
     "subTitle": "QCY SP300",
     "category": "speaker",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "standard"
   },
   "771": {
     "vendorId": 771,
     "title": "QCY SP2",
     "subTitle": "QCY SP2",
     "category": "speaker",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "standard"
   },
   "772": {
     "vendorId": 772,
     "title": "QCY SP2 MINI",
     "subTitle": "QCY SP2 MINI",
     "category": "speaker",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "standard"
   },
   "768": {
     "vendorId": 768,
     "title": "QCY SP7",
     "subTitle": "QCY SP7",
     "category": "speaker",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "standard"
   },
   "770": {
     "vendorId": 770,
     "title": "QCY SP7 PLUS",
     "subTitle": "QCY SP7 PLUS",
     "category": "speaker",
-    "modelId": 21020
+    "modelId": 21020,
+    "vendorType": "standard"
+  },
+  "776": {
+    "vendorId": 776,
+    "title": "QCY SP75",
+    "subTitle": "QCY SP75",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 10,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "31,62,125,250,500,1000,2000,4000,8000,16000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "普通",
+          "Outdoor",
+          "氛围"
+        ],
+        "presetIndexes": [
+          1,
+          2,
+          3
+        ]
+      },
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      }
+    }
+  },
+  "777": {
+    "vendorId": 777,
+    "title": "HEROAD GS3 RPO",
+    "subTitle": "HEROAD GS3 RPO",
+    "category": "earphones"
+  },
+  "778": {
+    "vendorId": 778,
+    "title": "HEROAD GS3 MAX",
+    "subTitle": "HEROAD GS3 MAX",
+    "category": "earphones"
+  },
+  "16765": {
+    "vendorId": 16765,
+    "title": "QCY H3S EXTREME ANC",
+    "subTitle": "QCY H3S EXTREME ANC",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196864,
+            "endcmdid": 196864,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 9,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "30,170,300,700,1200,2800,5000,10000,11000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          },
+          {
+            "name": "Touch four times",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "16767": {
+    "vendorId": 16767,
+    "title": "QCY H3 ANC HEADSET",
+    "subTitle": "QCY H3 ANC HEADSET",
+    "category": "earphones"
+  },
+  "16821": {
+    "vendorId": 16821,
+    "title": "QCY Heroad VT200",
+    "subTitle": "QCY Heroad VT200",
+    "category": "earphones"
+  },
+  "16822": {
+    "vendorId": 16822,
+    "title": "QCY H2S Lite",
+    "subTitle": "QCY H2S Lite",
+    "category": "earphones"
+  },
+  "16823": {
+    "vendorId": 16823,
+    "title": "HEROAD GT2",
+    "subTitle": "HEROAD GT2",
+    "category": "earphones"
+  },
+  "16824": {
+    "vendorId": 16824,
+    "title": "QCY BARAM",
+    "subTitle": "QCY BARAM",
+    "category": "earphones"
+  },
+  "16825": {
+    "vendorId": 16825,
+    "title": "QCY HEROAD EX2",
+    "subTitle": "QCY HEROAD EX2",
+    "category": "earphones"
+  },
+  "16828": {
+    "vendorId": 16828,
+    "title": "HEROAD GT5",
+    "subTitle": "HEROAD GT5",
+    "category": "earphones"
+  },
+  "19803": {
+    "vendorId": 19803,
+    "title": "QCY Crossky C50S",
+    "subTitle": "QCY Crossky C50S",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 6,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "65,260,500,3500,9000,12000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "19804": {
+    "vendorId": 19804,
+    "title": "QCY Crossky C50S",
+    "subTitle": "QCY Crossky C50S",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 6,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "65,260,500,3500,9000,12000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "19805": {
+    "vendorId": 19805,
+    "title": "QCY MeloBuds A30",
+    "subTitle": "QCY MeloBuds A30",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 9,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,400,750,2900,6000,8000,10000,12275",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "原声增Strong",
+          "Soft and immersive",
+          "Game"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "Multi-device connection",
+          "type": "multiConnect",
+          "cmdid": 77,
+          "cmd": null
+        },
+        {
+          "name": "Eco Mode",
+          "type": "powerSavingMode",
+          "cmdid": 83,
+          "cmd": null
+        },
+        {
+          "name": "AI Scene Noise Cancellation",
+          "type": "aiANC",
+          "cmdid": 84,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "19806": {
+    "vendorId": 19806,
+    "title": "QCY Crossky C70",
+    "subTitle": "QCY Crossky C70",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 6,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,300,1200,3100,5500,8000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Multi-device connection",
+          "type": "multiConnect",
+          "cmdid": 77,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "19807": {
+    "vendorId": 19807,
+    "title": "QCY Ti Pro",
+    "subTitle": "QCY Ti Pro",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 8,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,85,220,544,1100,2800,9000,12000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "20593": {
+    "vendorId": 20593,
+    "title": "QCY T13 ANC PRO",
+    "subTitle": "QCY T13 ANC PRO",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196864,
+            "endcmdid": 196864,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 5,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "25,220,2000,2800,5200",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "20849": {
+    "vendorId": 20849,
+    "title": "QCY H4 PRO",
+    "subTitle": "QCY H4 PRO",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196864,
+            "endcmdid": 196864,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 9,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "30,170,300,700,1200,2800,5000,10000,11000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          },
+          {
+            "name": "Touch four times",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Mode switching"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23880": {
+    "vendorId": 23880,
+    "title": "QCY MeloBuds N70i",
+    "subTitle": "QCY MeloBuds N70i",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive Noise Cancellation",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65792
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66048
+              },
+              {
+                "name": "Noisy",
+                "startcmdid": 66304,
+                "endcmdid": 66304
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196864,
+            "endcmdid": 196864,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Normal",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 10,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,400,1800,3200,5600,8000,12000,14000,18000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23881": {
+    "vendorId": 23881,
+    "title": "QCY MeloBuds N70i",
+    "subTitle": "QCY MeloBuds N70i",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive Noise Cancellation",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65792
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66048
+              },
+              {
+                "name": "Noisy",
+                "startcmdid": 66304,
+                "endcmdid": 66304
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196864,
+            "endcmdid": 196864,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Normal",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 10,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,400,1800,3200,5600,8000,12000,14000,18000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23883": {
+    "vendorId": 23883,
+    "title": "QCY HT19 MeloBuds DUAL BT6",
+    "subTitle": "QCY HT19 MeloBuds DUAL BT6",
+    "category": "earphones"
+  },
+  "23884": {
+    "vendorId": 23884,
+    "title": "QCY MeloBuds HT18 Lite",
+    "subTitle": "QCY MeloBuds HT18 Lite",
+    "category": "earphones"
+  },
+  "23885": {
+    "vendorId": 23885,
+    "title": "QCY MeloBuds S1",
+    "subTitle": "QCY MeloBuds S1",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66304,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "High",
+                "startcmdid": 66304,
+                "endcmdid": 66304
+              },
+              {
+                "name": "Medium",
+                "startcmdid": 66048,
+                "endcmdid": 66048
+              },
+              {
+                "name": "Low",
+                "startcmdid": 65792,
+                "endcmdid": 65792
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196868,
+            "endcmdid": 196868,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 8,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,60,160,400,2000,3000,4800,8000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Gaming mode"
+        ],
+        "presetIndexes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "Multi-device connection",
+          "type": "multiConnect",
+          "cmdid": 77,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23888": {
+    "vendorId": 23888,
+    "title": "QCY MeloBuds A30",
+    "subTitle": "QCY MeloBuds A30",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 9,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,400,750,2900,6000,8000,10000,12275",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Game"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "Multi-device connection",
+          "type": "multiConnect",
+          "cmdid": 77,
+          "cmd": null
+        },
+        {
+          "name": "Eco Mode",
+          "type": "powerSavingMode",
+          "cmdid": 83,
+          "cmd": null
+        },
+        {
+          "name": "AI Scene Noise Cancellation",
+          "type": "aiANC",
+          "cmdid": 84,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23889": {
+    "vendorId": 23889,
+    "title": "QCY Crossky C70",
+    "subTitle": "QCY Crossky C70",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 6,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,300,1200,3100,5500,8000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Multi-device connection",
+          "type": "multiConnect",
+          "cmdid": 77,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23890": {
+    "vendorId": 23890,
+    "title": "QCY Ti Pro",
+    "subTitle": "QCY Ti Pro",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 8,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,85,220,544,1100,2800,9000,12000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23891": {
+    "vendorId": 23891,
+    "title": "QCY Ti ",
+    "subTitle": "QCY Ti ",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 8,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,85,220,544,1100,2800,9000,12000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23892": {
+    "vendorId": 23892,
+    "title": "QCY Ti ",
+    "subTitle": "QCY Ti ",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 8,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,85,220,544,1100,2800,9000,12000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23893": {
+    "vendorId": 23893,
+    "title": "QCY Crossky C50 Pro",
+    "subTitle": "QCY Crossky C50 Pro",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 8,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,85,220,544,1100,2800,9000,12000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23894": {
+    "vendorId": 23894,
+    "title": "QCY Crossky C50 Pro",
+    "subTitle": "QCY Crossky C50 Pro",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 8,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,85,220,544,1100,2800,9000,12000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "23895": {
+    "vendorId": 23895,
+    "title": "QCY Crossky CC",
+    "subTitle": "QCY Crossky CC",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 3,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "250,5000,8000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "32886": {
+    "vendorId": 32886,
+    "title": "QCY MeloBuds A30",
+    "subTitle": "QCY MeloBuds A30",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,350,750,2900,8000,10000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Gaming mode"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "Eco Mode",
+          "type": "powerSavingMode",
+          "cmdid": 83,
+          "cmd": null
+        },
+        {
+          "name": "AI Scene Noise Cancellation",
+          "type": "aiANC",
+          "cmdid": 84,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "32887": {
+    "vendorId": 32887,
+    "title": "QCY T13 Pro",
+    "subTitle": "QCY T13 Pro",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196865,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "25,43,145,455,2300,5600,10500",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Game"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "32889": {
+    "vendorId": 32889,
+    "title": "QCY MeloBuds N20 Pro",
+    "subTitle": "QCY MeloBuds N20 Pro",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196864,
+            "endcmdid": 196864,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 8,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "24,43,150,455,3000,5600,8800,13500",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Game"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "32890": {
+    "vendorId": 32890,
+    "title": "QCY Crossky C50i",
+    "subTitle": "QCY Crossky C50i",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 9,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,85,260,600,1500,3000,4500,5000,10000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "32891": {
+    "vendorId": 32891,
+    "title": "QCY MeloBuds N65",
+    "subTitle": "QCY MeloBuds N65",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,350,750,2900,8000,10000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Default",
+          "Master Quality",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Game"
+        ],
+        "presetIndexes": [
+          1,
+          19,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "AI Scene Noise Cancellation",
+          "type": "aiANC",
+          "cmdid": 84,
+          "cmd": null
+        },
+        {
+          "name": "Spatial Audio",
+          "type": "spatialAudio",
+          "cmdid": 91,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "32892": {
+    "vendorId": 32892,
+    "title": "QCY HT20 MeloBuds NEO BT6",
+    "subTitle": "QCY HT20 MeloBuds NEO BT6",
+    "category": "earphones"
+  },
+  "32893": {
+    "vendorId": 32893,
+    "title": "QCY MeloBuds A30",
+    "subTitle": "QCY MeloBuds A30",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,350,750,2900,8000,10000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Gaming mode"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "Eco Mode",
+          "type": "powerSavingMode",
+          "cmdid": 83,
+          "cmd": null
+        },
+        {
+          "name": "AI Scene Noise Cancellation",
+          "type": "aiANC",
+          "cmdid": 84,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "32894": {
+    "vendorId": 32894,
+    "title": "QCY MeloBuds N65",
+    "subTitle": "QCY MeloBuds N65",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,350,750,2900,8000,10000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Default",
+          "Master Quality",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Game"
+        ],
+        "presetIndexes": [
+          1,
+          19,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "AI Scene Noise Cancellation",
+          "type": "aiANC",
+          "cmdid": 84,
+          "cmd": null
+        },
+        {
+          "name": "Spatial Audio",
+          "type": "spatialAudio",
+          "cmdid": 91,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "32895": {
+    "vendorId": 32895,
+    "title": "JOY TinyS Pro",
+    "subTitle": "JOY TinyS Pro",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,350,750,2900,8000,10000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Gaming mode"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "Multi-device connection",
+          "type": "multiConnect",
+          "cmdid": 77,
+          "cmd": null
+        },
+        {
+          "name": "Eco Mode",
+          "type": "powerSavingMode",
+          "cmdid": 83,
+          "cmd": null
+        },
+        {
+          "name": "AI Scene Noise Cancellation",
+          "type": "aiANC",
+          "cmdid": 84,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "33136": {
+    "vendorId": 33136,
+    "title": "QCY H6 Ultra",
+    "subTitle": "QCY H6 Ultra",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66816,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Custom",
+            "startcmdid": 327680,
+            "endcmdid": 327695,
+            "defaultcmd": 327685,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 9,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "30,170,300,700,1200,2800,5000,10000,11000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Default",
+          "Bass Enhancement",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          1,
+          7,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          },
+          {
+            "name": "Touch four times",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        },
+        {
+          "name": "Multi-device connection",
+          "type": "multiConnect",
+          "cmdid": 77,
+          "cmd": null
+        },
+        {
+          "name": "Spatial Audio",
+          "type": "spatialAudio",
+          "cmdid": 91,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "33137": {
+    "vendorId": 33137,
+    "title": "QCY H6 Neo",
+    "subTitle": "QCY H6 Neo",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 6,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,200,500,1500,2900,4300",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Listening Mode"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Listening Mode"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Listening Mode"
+            ]
+          },
+          {
+            "name": "Touch four times",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Listening Mode"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "36977": {
+    "vendorId": 36977,
+    "title": "QCY T13 PRO ANC BT6",
+    "subTitle": "QCY T13 PRO ANC BT6",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196865,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "25,43,145,455,2300,5600,10500",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Game"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "36978": {
+    "vendorId": 36978,
+    "title": "QCY MeloBuds Pro",
+    "subTitle": "QCY MeloBuds Pro",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 6,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "30,220,900,2800,5300,12000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal",
+          "Gaming mode"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "Multi-device connection",
+          "type": "multiConnect",
+          "cmdid": 77,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "36979": {
+    "vendorId": 36979,
+    "title": "QCY Crossky C50i",
+    "subTitle": "QCY Crossky C50i",
+    "category": "earphones",
+    "features": {
+      "eq": {
+        "bands": 9,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "50,85,260,600,1500,3000,4500,5000,10000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Soft and immersive",
+          "Original Sound Enhancement",
+          "Pure Vocal"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          15,
+          16,
+          17
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        },
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "36980": {
+    "vendorId": 36980,
+    "title": "QCY HT21 MeloBuds MOTION BT6",
+    "subTitle": "QCY HT21 MeloBuds MOTION BT6",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,350,750,2900,8000,10000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Default",
+          "Master Quality",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Game"
+        ],
+        "presetIndexes": [
+          1,
+          19,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "AI Scene Noise Cancellation",
+          "type": "aiANC",
+          "cmdid": 84,
+          "cmd": null
+        },
+        {
+          "name": "Spatial Audio",
+          "type": "spatialAudio",
+          "cmdid": 91,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "36981": {
+    "vendorId": 36981,
+    "title": "QCY MeloBuds A30",
+    "subTitle": "QCY MeloBuds A30",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,350,750,2900,8000,10000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Gaming mode"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "Eco Mode",
+          "type": "powerSavingMode",
+          "cmdid": 83,
+          "cmd": null
+        },
+        {
+          "name": "AI Scene Noise Cancellation",
+          "type": "aiANC",
+          "cmdid": 84,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "36982": {
+    "vendorId": 36982,
+    "title": "QCY HT22 MeloBuds AI ANC BT6",
+    "subTitle": "QCY HT22 MeloBuds AI ANC BT6",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Outdoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196865,
+            "endcmdid": 196870,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,160,350,750,2900,8000,10000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Spatial sound effects",
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic",
+          "Pure Vocal",
+          "Original Sound Enhancement",
+          "Soft and immersive",
+          "Gaming mode"
+        ],
+        "presetIndexes": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          17,
+          16,
+          15,
+          13
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Long press",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "LDAC",
+          "type": "ldacModel",
+          "cmdid": 35,
+          "cmd": null
+        },
+        {
+          "name": "Dynamic EQ",
+          "type": "adaptEQ",
+          "cmdid": 39,
+          "cmd": null
+        },
+        {
+          "name": "Wind noise detection",
+          "type": "windNoise",
+          "cmdid": 42,
+          "cmd": null
+        },
+        {
+          "name": "Gaming mode",
+          "type": "gameModePro",
+          "cmdid": 74,
+          "cmd": null
+        },
+        {
+          "name": "Multi-device connection",
+          "type": "multiConnect",
+          "cmdid": 77,
+          "cmd": null
+        },
+        {
+          "name": "Eco Mode",
+          "type": "powerSavingMode",
+          "cmdid": 83,
+          "cmd": null
+        },
+        {
+          "name": "AI Scene Noise Cancellation",
+          "type": "aiANC",
+          "cmdid": 84,
+          "cmd": null
+        }
+      ]
+    }
+  },
+  "36985": {
+    "vendorId": 36985,
+    "title": "QCY T13 ANC 3",
+    "subTitle": "QCY T13 ANC 3",
+    "category": "earphones",
+    "features": {
+      "anc": {
+        "modes": [
+          {
+            "name": "Noise cancellation",
+            "startcmdid": 65792,
+            "endcmdid": 66816,
+            "defaultcmd": 66306,
+            "viewtype": 1,
+            "items": [
+              {
+                "name": "Adaptive",
+                "startcmdid": 66816,
+                "endcmdid": 66816
+              },
+              {
+                "name": "Noisy",
+                "startcmdid": 65792,
+                "endcmdid": 65794
+              },
+              {
+                "name": "Commuting",
+                "startcmdid": 66048,
+                "endcmdid": 66050
+              },
+              {
+                "name": "Indoor",
+                "startcmdid": 66304,
+                "endcmdid": 66306
+              },
+              {
+                "name": "Anti-wind noise",
+                "startcmdid": 66560,
+                "endcmdid": 66560
+              }
+            ]
+          },
+          {
+            "name": "Transparency",
+            "startcmdid": 196864,
+            "endcmdid": 196864,
+            "defaultcmd": 196868,
+            "viewtype": 1,
+            "items": []
+          },
+          {
+            "name": "Normal",
+            "startcmdid": 131072,
+            "endcmdid": 131072,
+            "defaultcmd": 131072,
+            "viewtype": 1,
+            "items": []
+          }
+        ]
+      },
+      "eq": {
+        "bands": 7,
+        "mindb": 8,
+        "maxdb": 8,
+        "freq": "20,50,210,2360,5300,6300,8000",
+        "characteristic": "0000000B-0000-1000-8000-00805f9b34fb",
+        "presets": [
+          "Default",
+          "Pop",
+          "Heavy Bass",
+          "Rock",
+          "Soft",
+          "Classic"
+        ],
+        "presetIndexes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "key_function": {
+        "events": [
+          {
+            "name": "Touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Double touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          },
+          {
+            "name": "Triple touch",
+            "functions": [
+              "Not work",
+              "Play/pause",
+              "Previous track",
+              "Next track",
+              "Voice Assistant",
+              "Volume up",
+              "Volume down",
+              "Gaming mode",
+              "ANC"
+            ]
+          }
+        ]
+      },
+      "find_earphone": true,
+      "channel_balance": true,
+      "device_name": true,
+      "auto_off_timer": {
+        "cmdid": 20,
+        "repeat": 0
+      },
+      "settings": [
+        {
+          "name": "Gaming mode",
+          "type": "gameMode",
+          "cmdid": 9,
+          "cmd": null
+        }
+      ]
+    }
   }
 }

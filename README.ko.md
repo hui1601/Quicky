@@ -2,54 +2,93 @@
 
 [English](README.md) | [한국어](README.ko.md)
 
-BLE GATT를 통해 리눅스에서 QCY 블루투스 이어폰을 제어하는 Go 라이브러리.
+리눅스에서 BLE GATT로 QCY 블루투스 이어폰을 제어하는 Go 라이브러리와 세 가지
+프런트엔드입니다. 표준 QCY 서비스, JL/JL-NEW RCSP, ZR 페이로드, BES/H4 EQ,
+WuQi SoundProtocol3936 폴백을 구현했고, 패킷 코덱은 레퍼런스 Android 클라이언트에
+맞춰 검증했습니다.
 
-> **개념 증명 단계입니다.** 정상 작동을 보장하지 않습니다. 사용에 따른 책임은 본인에게 있습니다.
+> **현재 상태: 코덱 동등성 검증 단계이며 하드웨어 검증은 아닙니다.** 이 저장소에는
+> QCY 실기기가 연결되어 있지 않습니다. 패킷/프레이밍 동작은 단위 테스트로
+> 검증했지만, 실제 이어폰에서의 BLE 동작은 아직 확인하지 않았습니다. 사용에 따른
+> 책임은 사용자에게 있습니다.
 
-## 설치
+## 프런트엔드
+
+| 프런트엔드 | 바이너리 | 설명 | 실행 |
+|---|---|---|---|
+| CLI | `quicky` | 연결당 명령 하나를 실행하는 스캔·진단·전체 명령 도구 | `go build -o quicky ./cmd/quicky` |
+| TUI | `quicky-tui` | Bubble Tea 기반 6개 화면 키보드 콘솔 | `go build -o quicky-tui ./cmd/quicky-tui` |
+| GUI | `quicky-gui` | `127.0.0.1:8787` 로컬 웹 앱, JSON API + SSE | `go build -o quicky-gui ./cmd/quicky-gui` |
+
+CLI는 바로 설치할 수 있습니다.
 
 ```bash
-go get github.com/hui1601/Quicky
+go install github.com/hui1601/Quicky/cmd/quicky@latest
 ```
 
-리눅스에서 BlueZ가 필요합니다.
+Go 1.23.1 이상과 리눅스 BlueZ가 필요합니다. 시스템 D-Bus와 Bluetooth 어댑터에
+접근할 수 있어야 하며, 보통 `bluetooth` 그룹 권한이나 root가 필요합니다.
 
-## 사용법
+## 빠른 시작
 
-### 디바이스 스캔
+```bash
+# 주변 QCY 광고 스캔
+quicky scan --timeout 15s
 
-```go
-package main
+# 연결 후 배터리/펌웨어 확인, ANC와 볼륨 설정
+quicky device AA:BB:CC:DD:EE:FF info
+quicky device AA:BB:CC:DD:EE:FF anc anc
+quicky device AA:BB:CC:DD:EE:FF volume 70
 
-import (
-	"fmt"
+# TUI
+go run ./cmd/quicky-tui --device AA:BB:CC:DD:EE:FF
 
-	quicky "github.com/hui1601/Quicky/lib"
-)
-
-func main() {
-	scanner := quicky.NewScanner()
-	scanner.Scan(func(result quicky.ScanResult) {
-		fmt.Printf("발견: %s (RSSI: %d)\n", result.Address.String(), result.RSSI)
-		if result.Advertisement != nil {
-			fmt.Printf("  배터리: 좌=%d%% 우=%d%% 케이스=%d%%\n",
-				result.Advertisement.LeftBattery,
-				result.Advertisement.RightBattery,
-				result.Advertisement.BoxBattery)
-			fmt.Printf("  제어 MAC: %s\n", result.Advertisement.ControlMAC)
-			
-			if product, ok := result.GetProductInfo(); ok {
-				fmt.Printf("  모델: %s\n", product.Title)
-				if product.Features.ANC != nil {
-					fmt.Printf("    ANC: %d개 모드\n", len(product.Features.ANC.Modes))
-				}
-			}
-		}
-	})
-}
+# GUI (http://127.0.0.1:8787 자동 실행)
+go run ./cmd/quicky-gui
 ```
 
-### 연결 및 제어
+자동 벤더 판별이 맞지 않으면 직접 지정할 수 있습니다.
+
+```bash
+quicky device --vendor jl-new AA:BB:CC:DD:EE:FF info
+```
+
+## 기능 요약
+
+- **탐색** — Company ID `0x521C`, 배터리/충전(박스 슬롯을 숨기는 모델 포함),
+  제어/상대 MAC, 벤더 라우팅, 중복 광고 억제.
+- **벤더** — STANDARD(`0xA001`), JL/JL-NEW(RCSP 터널 및 ADV), ZR(원시 EQ/키/시간),
+  BES(표준 서비스 + H4 EQ), WuQi(SoundProtocol3936, `0x7033` 폴백 포함).
+- **명령** — ANC(`0x0C`/`0x17`), 볼륨, 착용/이어팁 핏, 전원 관리, LED,
+  음악/알람, 공간 음향, LDAC, 키 매핑, 시간 동기화, 원시 명령/특성 I/O.
+- **EQ** — 레퍼런스 앱과 같은 반올림·정렬·20밴드 제한을 적용한 파라메트릭
+  v1(`0x20`)·v2(`0x22`/`0x46`/`0x47`), `0x000B` 원시 쓰기, BES H4 125/127바이트
+  코덱.
+- **연결 수명주기** — 40초 안에 2회 연결 시도, GATT 작업 직렬화와 명령 ID 병합,
+  모든 notify/indicate 구독, 협상 MTU 노출, 전환당 정확히 한 번의
+  `EventConnected`/`EventDisconnected`(원격 연결 손실 포함).
+- **제품 카탈로그** — 벤더 ID로 조회하는 248개 내장 제품, 벤더 타입과 EQ
+  프로토콜 메타데이터 포함.
+
+## 아키텍처 한눈에 보기
+
+```
+cmd/quicky   cmd/quicky-tui   cmd/quicky-gui
+      \            |             /
+       +--------> lib <---------+        공개 파사드
+                    |
+              internal/device           BlueZ 전송, 클라이언트, 큐
+              /              \
+   internal/protocol/*   internal/command + internal/response
+      JL/WuQi/ZR             QCY 빌더 + 타입 파싱
+```
+
+라이브러리는 프런트엔드를 import하지 않습니다. 프런트엔드는 `lib`만 사용하고,
+벤더 문자열 분기 대신 `SupportsParametricEQ`, `SupportsRawGATT`,
+`HasWuqiChannel`, `MTU` 같은 기능 질의를 사용합니다. 전송/수명주기 설계는
+[docs/architecture.md](docs/architecture.md)에 정리했습니다.
+
+## 라이브러리 예제
 
 ```go
 package main
@@ -63,42 +102,90 @@ import (
 )
 
 func main() {
-	client, _ := quicky.New("AA:BB:CC:DD:EE:FF")
-
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	client, err := quicky.NewWithVendor("AA:BB:CC:DD:EE:FF", quicky.VendorStandard)
+	if err != nil {
+		panic(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
 	defer cancel()
-	client.Connect(ctx)
+	if err := client.Connect(ctx); err != nil {
+		panic(err)
+	}
 	defer client.Disconnect()
 
-	battery, _ := client.ReadBattery()
-	fmt.Printf("배터리: 좌=%d%% 우=%d%% 케이스=%d%%\n",
-		battery.Left.Level, battery.Right.Level, battery.Box.Level)
+	go func() {
+		for ev := range client.Events() {
+			if ev.Type == quicky.EventDisconnected {
+				return
+			}
+			fmt.Printf("event cmd=0x%02X raw=%X\n", ev.CmdID, ev.Raw)
+		}
+	}()
 
-	client.SetNoiseCancelMode(quicky.NoiseCancelANC)
-	client.SetLowLatency(true)
-	client.SetVolume(80, 80)
+	_ = client.SetNoiseCancelMode(quicky.NoiseCancelANC)
+	battery, err := client.ReadBattery()
+	if err == nil {
+		fmt.Printf("L=%d%% R=%d%% case=%d%%\n",
+			battery.Left.Level, battery.Right.Level, battery.Case.Level)
+	}
 }
 ```
 
-### 이벤트 수신
+`NewFromScan(result)`는 스캔 결과에서 벤더 방식을 자동 선택합니다. 라이브러리는
+원시 GATT 읽기/쓰기, 상태/설정/EQ/키 읽기, 파라메트릭·BES EQ, WuQi 사운드 명령
+헬퍼도 제공합니다. 기존 `New`/`NewWithVendor` 호출은 그대로 동작합니다.
 
-```go
-go func() {
-	for ev := range client.Events() {
-		fmt.Printf("이벤트: type=%d cmdID=0x%02x\n", ev.Type, ev.CmdID)
-	}
-}()
+## 테스트
+
+```bash
+gofmt -l cmd internal lib
+go build ./...
+go vet ./...
+go test -count=1 ./...
+go test -race -count=1 ./internal/gui ./internal/tui
+go run ./cmd/quicky help
+go run ./cmd/quicky-tui --snapshot
 ```
 
-## 기능
-
-- **디바이스 탐색** — BLE 제조사 데이터(CompanyID `0x521c`)로 QCY 기기 스캔, 광고 패킷에서 배터리 잔량, 충전 상태, MAC 주소 파싱
-- **모델 식별** — vendorId를 모델명 및 지원 기능(ANC, EQ 등)에 매핑하는 내장 제품 데이터베이스(199개 모델)
-- **40개 이상의 명령** — 노이즈 캔슬링, EQ (v1/v2/채널별), 키 기능 매핑, LED 효과, 공간 음향, 착용 감지, 알람, 음악 제어 등
-- **이벤트 스트림** — 타입이 지정된 이벤트 파싱을 통한 비동기 알림 처리
-- **직접 읽기** — 특성(Characteristic) 읽기를 통한 배터리 및 펌웨어 버전 확인
+하드웨어 없이 검증하는 범위는 표준 패킷 빌더/파서, EQ v1/v2/BES 코덱, JL
+RCSP/ADV 프레임, WuQi 프레이밍/체크섬, ZR 레이아웃/계수, 제조사 데이터/MAC
+스크램블, 벤더 판별, 제품 카탈로그, 전송 큐/이벤트, 원격 연결 해제 상태 전이
+등입니다.
 
 ## 문서
 
-- [프로토콜 레퍼런스](docs/protocol.md)
-- [GATT 서비스 UUID](docs/service.md)
+- [CLI 레퍼런스](docs/cli.md) — 전체 명령, 플래그, 종료 코드, 예제
+- [TUI 가이드](docs/tui.md) — 화면, 키 바인딩, 수명주기
+- [GUI 가이드](docs/gui.md) — 플래그, 패널, HTTP API, SSE, 보안
+- [아키텍처](docs/architecture.md) — 패키지 맵, 전송, 벤더 라우팅
+- [프로토콜](docs/protocol.md) — 와이어 포맷과 명령
+- [GATT 서비스](docs/service.md) — 특성 UUID
+- [검증 보고서](VERIFICATION_REPORT.md) — 테스트된 범위와 미검증 항목
+
+## 하드웨어 상태
+
+레퍼런스 Android 클라이언트에서 구현·단위 테스트한 범위: 프레이밍, 명령
+페이로드, EQ 코덱, 체크섬, 파서 동작. 아직 실기기에서 확인하지 않은 범위: 실제
+ATT 쓰기 방식 선택, CCCD/notify 결과, MTU 협상, 펌웨어의 명령/EQ 수용, JL
+프래그먼트, WuQi 상태 처리, ZR DSP 출력, 실제 원격 연결 손실.
+
+## 면책
+
+이 프로젝트는 개인이 취미로 만든 독립 리버스 엔지니어링 프로젝트입니다. QCY와
+아무런 제휴 관계가 없고, QCY의 보증이나 후원도 받지 않습니다. 아마 QCY는 이
+프로젝트와 엮이지 않길 바랄 겁니다.
+
+코드 대부분은 AI 코딩 에이전트가 만들었고 사람이 꼼꼼히 검토한 부분은 거의
+없습니다. 그래서 품질은 "의외로 쓸 만함"부터 "이건 왜 있는 거지?"까지
+들쭉날쭉합니다. 문서화되지 않은 BLE 프로토콜로 실제 소비자용 하드웨어와
+통신하므로, 아예 동작하지 않을 수도 있고 펌웨어 버전에 따라 다르게 굴 수도
+있습니다. 이어폰이 벽돌이 되거나, 배터리가 새거나, 알람을 놓치게 될 수도
+있습니다.
+
+실제 하드웨어 검증은 전혀 하지 않았습니다. 코덱 테스트와 빌드가 통과한다는 건
+코드가 컴파일된다는 뜻일 뿐, 당신의 이어폰이 알아듣는다는 뜻은 아닙니다.
+
+보증도, 책임도, 기능에 대한 권리 주장도 없습니다. 사용은 본인 책임입니다.
+
+유지보수는 할 수 있는 만큼만 하며, 작성자가 QCY 이어폰을 쓰지 않게 되면 사실상
+멈출 수 있습니다.

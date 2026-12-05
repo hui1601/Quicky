@@ -10,7 +10,19 @@ func init() {
 	KeyFuncUUID, _ = bluetooth.ParseUUID("0000000d-0000-1000-8000-00805f9b34fb")
 	BatteryUUID, _ = bluetooth.ParseUUID("00000008-0000-1000-8000-00805f9b34fb")
 	VersionUUID, _ = bluetooth.ParseUUID("00000007-0000-1000-8000-00805f9b34fb")
+	SettingsUUID, _ = bluetooth.ParseUUID("0000000e-0000-1000-8000-00805f9b34fb")
+	StateReadUUID, _ = bluetooth.ParseUUID("0000000f-0000-1000-8000-00805f9b34fb")
 	CCCDUUID, _ = bluetooth.ParseUUID("00002902-0000-1000-8000-00805f9b34fb")
+
+	// JL (Jieli) RCSP protocol UUIDs
+	JLServiceUUID, _ = bluetooth.ParseUUID("0000a002-0000-1000-8000-00805f9b34fb")
+	JLCommandUUID, _ = bluetooth.ParseUUID("00000001-0000-1000-8000-00805f9b34fb")
+	JLNotifyUUID, _ = bluetooth.ParseUUID("00000002-0000-1000-8000-00805f9b34fb")
+
+	// Wuqi (SoundProtocol3936) UUIDs
+	WuqiServiceUUID, _ = bluetooth.ParseUUID("00007033-0000-1000-8000-00805f9b34fb")
+	WuqiCommandUUID, _ = bluetooth.ParseUUID("00002001-0000-1000-8000-00805f9b34fb")
+	WuqiNotifyUUID, _ = bluetooth.ParseUUID("00002002-0000-1000-8000-00805f9b34fb")
 }
 
 const (
@@ -19,20 +31,25 @@ const (
 )
 
 var (
-	// ServiceUUID is the QCY main BLE service UUID.
-	ServiceUUID bluetooth.UUID
-	// CommandUUID is the command write characteristic UUID.
-	CommandUUID bluetooth.UUID
-	// NotifyUUID is the notification/settings read characteristic UUID.
-	NotifyUUID bluetooth.UUID
-	// EQUUID is the EQ direct write characteristic UUID (no 0xFF framing).
-	EQUUID bluetooth.UUID
-	// KeyFuncUUID is the key function direct write characteristic UUID (no 0xFF framing).
-	KeyFuncUUID bluetooth.UUID
-	// BatteryUUID is the battery read characteristic UUID.
-	BatteryUUID bluetooth.UUID
-	// VersionUUID is the version read characteristic UUID.
-	VersionUUID bluetooth.UUID
-	// CCCDUUID is the Client Characteristic Configuration Descriptor UUID.
-	CCCDUUID bluetooth.UUID
+	// Standard QCY protocol UUIDs
+	ServiceUUID   bluetooth.UUID
+	CommandUUID   bluetooth.UUID
+	NotifyUUID    bluetooth.UUID
+	EQUUID        bluetooth.UUID
+	KeyFuncUUID   bluetooth.UUID
+	BatteryUUID   bluetooth.UUID
+	VersionUUID   bluetooth.UUID
+	SettingsUUID  bluetooth.UUID // 0x000E — ZR settings / time-sync characteristic
+	StateReadUUID bluetooth.UUID // 0x000F — bulk state snapshot
+	CCCDUUID      bluetooth.UUID
+
+	// JL (Jieli) RCSP protocol UUIDs
+	JLServiceUUID bluetooth.UUID // 0xA002
+	JLCommandUUID bluetooth.UUID // 0x0001
+	JLNotifyUUID  bluetooth.UUID // 0x0002
+
+	// Wuqi (SoundProtocol3936) UUIDs
+	WuqiServiceUUID bluetooth.UUID // 0x7033
+	WuqiCommandUUID bluetooth.UUID // 0x2001
+	WuqiNotifyUUID  bluetooth.UUID // 0x2002
 )

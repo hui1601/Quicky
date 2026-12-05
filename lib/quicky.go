@@ -2,361 +2,212 @@ package quicky
 
 import (
 	"context"
-	"image/color"
+	"errors"
+	"sync"
 	"time"
 
 	"github.com/hui1601/Quicky/internal/command"
 	"github.com/hui1601/Quicky/internal/device"
-	"github.com/hui1601/Quicky/internal/response"
+	"github.com/hui1601/Quicky/internal/utils"
 )
 
+// ErrUnsupported is returned when a vendor dialect cannot perform an
+// operation.
+var ErrUnsupported = errors.New("quicky: operation not supported by this vendor")
+
 type Client struct {
-	dev *device.Client
+	dev    device.Client
+	mac    string
+	vendor utils.VendorType
+
+	events chan Event
+	fwdMu  sync.Mutex
+	stop   chan struct{}
 }
 
+// New creates a standard QCY device client.
+// For vendor-specific devices, use NewWithVendor or NewFromScan.
 func New(mac string) (*Client, error) {
-	dev, err := device.NewClient(mac)
+	return NewWithVendor(mac, utils.VendorStandard)
+}
+
+// NewWithVendor creates a device client for the specified vendor type.
+// The vendor type can be detected from advertisement data during scanning.
+func NewWithVendor(mac string, vendor utils.VendorType) (*Client, error) {
+	dev, err := device.NewClient(mac, vendor)
 	if err != nil {
 		return nil, err
 	}
-	return &Client{dev: dev}, nil
+	return &Client{
+		dev:    dev,
+		mac:    mac,
+		vendor: vendor,
+		events: make(chan Event, 128),
+	}, nil
 }
 
+// NewFromScan constructs a client from a scan result, selecting the vendor
+// dialect and keeping the MAC separate from the control/other advertisement
+// addresses.
+func NewFromScan(result ScanResult) (*Client, error) {
+	vendor := result.Vendor
+	if vendor == utils.VendorUnknown {
+		vendor = utils.VendorStandard
+	}
+	mac := result.BLEAddress
+	if mac == "" {
+		mac = result.Address.String()
+	}
+	return NewWithVendor(mac, vendor)
+}
+
+// Vendor reports the active dialect.
+func (c *Client) Vendor() utils.VendorType { return c.vendor }
+
 func (c *Client) Connect(ctx context.Context) error {
-	return c.dev.Connect(ctx)
+	err := c.dev.Connect(ctx)
+	if errors.Is(err, device.ErrUnsupportedDevice) && c.vendor == utils.VendorStandard {
+		// The peer exposed only the WuQi 0x7033 service. Retry once with the
+		// WuQi fallback, like DeviceViewModel's UnsupportedDevice handler.
+		if wuqiClient, werr := device.NewWuqiClient(c.mac); werr == nil {
+			if cerr := wuqiClient.Connect(ctx); cerr == nil {
+				c.dev = wuqiClient
+				c.vendor = utils.VendorWuqi
+				err = nil
+			} else {
+				err = cerr
+			}
+		}
+	}
+	if err != nil {
+		return err
+	}
+	c.startEventForwarding()
+	return nil
 }
 
 func (c *Client) Disconnect() error {
 	return c.dev.Disconnect()
 }
 
-func (c *Client) Connected() bool {
-	return c.dev.Connected()
+func (c *Client) Connected() bool { return c.dev.Connected() }
+
+// MTU is the negotiated ATT MTU (not the payload size).
+func (c *Client) MTU() int {
+	if link, ok := c.dev.(device.LinkInfo); ok {
+		return link.MTU()
+	}
+	return 23
 }
 
-func (c *Client) Events() <-chan Event {
-	ch := make(chan Event, 32)
+// MaxPayload is the usable ATT payload for the negotiated MTU.
+func (c *Client) MaxPayload() int {
+	if link, ok := c.dev.(device.LinkInfo); ok {
+		return link.MaxPayload()
+	}
+	return 20
+}
+
+// Events returns the client's event stream. The channel survives reconnects.
+// Call it once and keep reading; Connect/Disconnect do not close it.
+func (c *Client) Events() <-chan Event { return c.events }
+
+func (c *Client) startEventForwarding() {
+	c.fwdMu.Lock()
+	if c.stop != nil {
+		close(c.stop)
+	}
+	stop := make(chan struct{})
+	c.stop = stop
+	source := c.dev.Events()
+	c.fwdMu.Unlock()
+
 	go func() {
-		for ev := range c.dev.Events() {
-			ch <- fromInternalEvent(ev)
+		for {
+			select {
+			case ev, ok := <-source:
+				if !ok {
+					return
+				}
+				select {
+				case c.events <- fromInternalEvent(ev):
+				case <-stop:
+					return
+				}
+			case <-stop:
+				return
+			}
 		}
-		close(ch)
 	}()
-	return ch
+}
+
+func (c *Client) SyncTime(t time.Time) error {
+	if syncer, ok := c.dev.(device.TimeSyncer); ok {
+		return syncer.SyncTime(t)
+	}
+	return c.send(command.NewSyncTimeCommand(t))
 }
 
 func (c *Client) send(cmd *command.Command) error {
 	return c.dev.SendCommand(cmd)
 }
 
-func (c *Client) ResetDefault() error {
-	return c.send(command.NewResetDefaultCommand())
+// SendRawCommand sends an arbitrary QCY command with raw parameters.
+func (c *Client) SendRawCommand(cmdID byte, params []byte) error {
+	return c.send(command.NewCommand(cmdID, params))
 }
 
-func (c *Client) ClearPairing() error {
-	return c.send(command.NewResetPairCommand())
-}
-
-func (c *Client) FactoryReset() error {
-	return c.send(command.NewFactoryResetCommand())
-}
-
-type MusicAction = command.MusicControlAction
-
-func (c *Client) MusicControl(action MusicAction) error {
-	return c.send(command.NewMusicControlCommand(action))
-}
-
-func (c *Client) SetLightFlash(on bool) error {
-	return c.send(command.NewLightFlashCommand(on))
-}
-
-func (c *Client) SetInEarDetection(on bool) error {
-	return c.send(command.NewInEarTestCommand(on))
-}
-
-func (c *Client) SetNoiseValue(value byte) error {
-	return c.send(command.NewNoiseValueCommand(value))
-}
-
-type NoiseCancelMode = command.NoiseCancelMode
-
-const (
-	NoiseCancelOff          = command.NoiseCancelOff
-	NoiseCancelANC          = command.NoiseCancelANC
-	NoiseCancelOutdoor      = command.NoiseCancelOutdoor
-	NoiseCancelTransparency = command.NoiseCancelTransparency
-)
-
-func (c *Client) SetNoiseCancelMode(mode NoiseCancelMode) error {
-	return c.send(command.NewNoiseCancelModeCommand(mode))
-}
-
-func (c *Client) SetANCSetting(mode, subScene, noiseValue byte) error {
-	return c.send(command.NewANCSettingCommand(mode, subScene, noiseValue))
-}
-
-func (c *Client) SetVolume(left, right byte) error {
-	return c.send(command.NewVolumeCommand(left, right))
-}
-
-func (c *Client) SetLowLatency(on bool) error {
-	return c.send(command.NewLowLatencyCommand(on))
-}
-
-func (c *Client) SetMonitoring(value byte) error {
-	return c.send(command.NewMonitoringCommand(value))
-}
-
-func (c *Client) SetTestMode(on bool) error {
-	return c.send(command.NewTestModeCommand(on))
-}
-
-func (c *Client) SetSleepMode(on bool) error {
-	return c.send(command.NewSleepModeCommand(on))
-}
-
-func (c *Client) StartEarTipFitTest() error {
-	return c.send(command.NewEarTipFitStartCommand())
-}
-
-func (c *Client) StopEarTipFitTest() error {
-	return c.send(command.NewEarTipFitStopCommand())
-}
-
-func (c *Client) SetLEDMode(on bool) error {
-	return c.send(command.NewLEDModeCommand(on))
-}
-
-func (c *Client) SetPowerManager(reserveTime, currentTime int32) error {
-	return c.send(command.NewBookingRebootCommand(reserveTime, currentTime))
-}
-
-func (c *Client) SetSoundBalance(value byte) error {
-	return c.send(command.NewSoundBalanceCommand(int32(value)))
-}
-
-func (c *Client) SetName(name string) error {
-	return c.send(command.NewChangeNameCommand(name))
-}
-
-func (c *Client) SetAudioLanguage(lang string) error {
-	return c.send(command.NewAudioLangCommand(lang))
-}
-
-func (c *Client) SetToneVolume(volume byte) error {
-	return c.send(command.NewToneVolumeCommand(volume))
-}
-
-func (c *Client) TakePhoto(action byte) error {
-	return c.send(command.NewTakePhotoCommand(action))
-}
-
-func (c *Client) SetStandby(state byte) error {
-	return c.send(command.NewStandbyCommand(state))
-}
-
-func (c *Client) SetLDAC(on bool) error {
-	return c.send(command.NewLDACCommand(on))
-}
-
-func (c *Client) SetAdaptiveEQ(on bool) error {
-	return c.send(command.NewAdaptiveEQCommand(on))
-}
-
-func (c *Client) SetWearingDetection(enable bool, musicIndex, ancIndex byte) error {
-	return c.send(command.NewWearingDetectionCommand(enable, musicIndex, ancIndex))
-}
-
-func (c *Client) SetWearingDetectionV2(enable bool, musicIndex, ancIndex byte, toneEnable bool) error {
-	return c.send(command.NewWearingDetectionV2Command(enable, musicIndex, ancIndex, toneEnable))
-}
-
-func (c *Client) SetSpatialAudio(on bool) error {
-	return c.send(command.NewSpatialAudioCommand(on))
-}
-
-func (c *Client) SetMusicMode(mode byte) error {
-	return c.send(command.NewMusicModeCommand(mode))
-}
-
-func (c *Client) SetEnvAdaptation(state byte) error {
-	return c.send(command.NewEnvAdaptationCommand(state))
-}
-
-func (c *Client) SetTWSEnable(on bool) error {
-	return c.send(command.NewTWSEnableCommand(on))
-}
-
-func (c *Client) SetLEDSwitch(on bool) error {
-	return c.send(command.NewLEDSwitchCommand(on))
-}
-
-func (c *Client) SetLEDEffect(speed, brightness, effectIndex byte, colors []color.RGBA) error {
-	return c.send(command.NewLEDEffectCommand(speed, brightness, effectIndex, colors))
-}
-
-func (c *Client) SetPlayMode(mode byte) error {
-	return c.send(command.NewPlayModeCommand(mode))
-}
-
-func (c *Client) SetFocusMode(on bool) error {
-	return c.send(command.NewFocusModeCommand(on))
-}
-
-func (c *Client) SetMusicStatus(musicID uint32, isPlaying bool, playMode byte) error {
-	return c.send(command.NewMusicStatusCommand(musicID, isPlaying, playMode))
-}
-
-type MusicFile struct {
-	MusicID uint32
-	Total   uint16
-}
-
-func (c *Client) SetMusicInfo(startToneID byte, files []MusicFile) error {
-	internal := make([]command.MusicFile, len(files))
-	for i, f := range files {
-		internal[i] = command.MusicFile{MusicID: f.MusicID, Total: f.Total}
+// ReadRaw reads a characteristic by UUID string (no caching, no framing).
+func (c *Client) ReadRaw(uuid string) ([]byte, error) {
+	raw, ok := c.dev.(device.RawGATT)
+	if !ok {
+		return nil, ErrUnsupported
 	}
-	return c.send(command.NewMusicInfoCommand(startToneID, internal))
+	return raw.ReadRaw(uuid)
 }
 
-func (c *Client) PlayTone(toneID byte) error {
-	return c.send(command.NewTonePlayCommand(toneID))
-}
-
-func (c *Client) SyncTime(t time.Time) error {
-	return c.send(command.NewSyncTimeCommand(t))
-}
-
-func (c *Client) AddAlarm(alarmID, hour, minute, cycle byte) error {
-	return c.send(command.NewAlarmAddCommand(alarmID, hour, minute, cycle))
-}
-
-func (c *Client) DeleteAlarm(alarmID byte) error {
-	return c.send(command.NewAlarmDeleteCommand(alarmID))
-}
-
-func (c *Client) EditAlarm(alarmID byte, enable bool, hour, minute, cycle, index byte) error {
-	return c.send(command.NewAlarmEditCommand(alarmID, enable, hour, minute, cycle, index))
-}
-
-func (c *Client) TriggerAI(action byte) error {
-	return c.send(command.NewAICommand(action))
-}
-
-func (c *Client) SetCustomEQTest(state byte) error {
-	return c.send(command.NewCustomEQTestCommand(state))
-}
-
-func (c *Client) SetInEarSensitivity(level byte) error {
-	return c.send(command.NewInEarSensitivityCommand(level))
-}
-
-func (c *Client) SetGameConfig(config byte) error {
-	return c.send(command.NewGameConfigCommand(config))
-}
-
-func (c *Client) RequestData(cmdID byte) error {
-	return c.send(command.NewRequestDataCommand(cmdID))
-}
-
-type EQBand struct {
-	Freq     uint16
-	Gain     int16
-	Q        uint16
-	BandType byte
-}
-
-func toInternalBands(bands []EQBand) []command.EQBand {
-	out := make([]command.EQBand, len(bands))
-	for i, b := range bands {
-		out[i] = command.EQBand{Freq: b.Freq, Gain: b.Gain, Q: b.Q, BandType: b.BandType}
+// WriteRaw writes raw bytes to a characteristic by UUID string.
+func (c *Client) WriteRaw(uuid string, data []byte) error {
+	raw, ok := c.dev.(device.RawGATT)
+	if !ok {
+		return ErrUnsupported
 	}
-	return out
+	return raw.WriteRaw(uuid, data)
 }
 
-func (c *Client) SetEQV1(eqIndex byte, masterGain int16, bands []EQBand) error {
-	return c.send(command.NewEQV1Command(eqIndex, masterGain, toInternalBands(bands)))
-}
-
-func (c *Client) SetEQV2(eqIndex byte, masterGain int16, bands []EQBand) error {
-	return c.send(command.NewEQV2Command(eqIndex, masterGain, toInternalBands(bands)))
-}
-
-func (c *Client) SetEQLeft(eqIndex byte, masterGain int16, bands []EQBand) error {
-	return c.send(command.NewEQLeftCommand(eqIndex, masterGain, toInternalBands(bands)))
-}
-
-func (c *Client) SetEQRight(eqIndex byte, masterGain int16, bands []EQBand) error {
-	return c.send(command.NewEQRightCommand(eqIndex, masterGain, toInternalBands(bands)))
-}
-
-func (c *Client) WriteEQDirect(eqType byte, data []byte) error {
-	return c.dev.WriteEQ(command.NewEQDirectData(eqType, data))
-}
-
-type KeyID = command.KeyID
-type FuncID = command.FuncID
-
-const (
-	KeyMusicLeftSingle  = command.KeyMusicLeftSingle
-	KeyMusicRightSingle = command.KeyMusicRightSingle
-	KeyMusicLeftDouble  = command.KeyMusicLeftDouble
-	KeyMusicRightDouble = command.KeyMusicRightDouble
-	KeyMusicLeftTriple  = command.KeyMusicLeftTriple
-	KeyMusicRightTriple = command.KeyMusicRightTriple
-	KeyMusicLeftQuad    = command.KeyMusicLeftQuad
-	KeyMusicRightQuad   = command.KeyMusicRightQuad
-	KeyMusicLeftLong    = command.KeyMusicLeftLong
-	KeyMusicRightLong   = command.KeyMusicRightLong
-
-	KeyVoiceLeftSingle  = command.KeyVoiceLeftSingle
-	KeyVoiceRightSingle = command.KeyVoiceRightSingle
-	KeyVoiceLeftDouble  = command.KeyVoiceLeftDouble
-	KeyVoiceRightDouble = command.KeyVoiceRightDouble
-	KeyVoiceLeftTriple  = command.KeyVoiceLeftTriple
-	KeyVoiceRightTriple = command.KeyVoiceRightTriple
-	KeyVoiceLeftQuad    = command.KeyVoiceLeftQuad
-	KeyVoiceRightQuad   = command.KeyVoiceRightQuad
-	KeyVoiceLeftLong    = command.KeyVoiceLeftLong
-	KeyVoiceRightLong   = command.KeyVoiceRightLong
-
-	FuncNone           = command.FuncNone
-	FuncPlayPause      = command.FuncPlayPause
-	FuncPrevious       = command.FuncPrevious
-	FuncNext           = command.FuncNext
-	FuncVoiceAssistant = command.FuncVoiceAssistant
-	FuncVolumeUp       = command.FuncVolumeUp
-	FuncVolumeDown     = command.FuncVolumeDown
-	FuncGameMode       = command.FuncGameMode
-	FuncAnswerCall     = command.FuncAnswerCall
-	FuncRejectCall     = command.FuncRejectCall
-	FuncHoldCall       = command.FuncHoldCall
-	FuncRedial         = command.FuncRedial
-)
-
-type KeyMapping struct {
-	Key  KeyID
-	Func FuncID
-}
-
-func (c *Client) WriteKeyFunctions(mappings []KeyMapping) error {
-	internal := make([]command.KeyMapping, len(mappings))
-	for i, m := range mappings {
-		internal[i] = command.KeyMapping{Key: m.Key, Func: m.Func}
+// ReadState reads the bulk state characteristic 0x000F (standard/ZR).
+func (c *Client) ReadState() ([]byte, error) {
+	reader, ok := c.dev.(device.StateReader)
+	if !ok {
+		return nil, ErrUnsupported
 	}
-	return c.dev.WriteKeyFunction(command.NewKeyFunctionDirectData(internal))
+	return reader.ReadState()
 }
 
-type Battery = response.Battery
-type BatteryInfo = response.BatteryInfo
-type Version = response.Version
-
-func (c *Client) ReadBattery() (Battery, error) {
-	return c.dev.ReadBattery()
+// ReadSettings reads characteristic 0x000E (standard/ZR).
+func (c *Client) ReadSettings() ([]byte, error) {
+	reader, ok := c.dev.(device.StateReader)
+	if !ok {
+		return nil, ErrUnsupported
+	}
+	return reader.ReadSettings()
 }
 
-func (c *Client) ReadVersion() (Version, error) {
-	return c.dev.ReadVersion()
+// ReadEQRaw reads characteristic 0x000B.
+func (c *Client) ReadEQRaw() ([]byte, error) {
+	reader, ok := c.dev.(device.EQReader)
+	if !ok {
+		return nil, ErrUnsupported
+	}
+	return reader.ReadEQ()
+}
+
+// ReadKeyFunctionRaw reads characteristic 0x000D (standard/ZR) or the JL
+// native key-state read.
+func (c *Client) ReadKeyFunctionRaw() ([]byte, error) {
+	reader, ok := c.dev.(device.EQReader)
+	if !ok {
+		return nil, ErrUnsupported
+	}
+	return reader.ReadKeyFunction()
 }

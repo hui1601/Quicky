@@ -9,16 +9,6 @@ type EQBand struct {
 	BandType byte
 }
 
-func clampGain(gain int16) int16 {
-	if gain > 1270 {
-		return 1270
-	}
-	if gain < -1270 {
-		return -1270
-	}
-	return gain
-}
-
 func NewEQV1Command(eqIndex byte, masterGain int16, bands []EQBand) *Command {
 	params := []byte{eqIndex}
 	mg := make([]byte, 2)
@@ -27,7 +17,7 @@ func NewEQV1Command(eqIndex byte, masterGain int16, bands []EQBand) *Command {
 	for _, b := range bands {
 		buf := make([]byte, 6)
 		binary.LittleEndian.PutUint16(buf[0:2], b.Freq)
-		binary.LittleEndian.PutUint16(buf[2:4], uint16(clampGain(b.Gain)))
+		binary.LittleEndian.PutUint16(buf[2:4], uint16(b.Gain))
 		binary.LittleEndian.PutUint16(buf[4:6], b.Q)
 		params = append(params, buf...)
 	}
@@ -42,7 +32,7 @@ func newEQV2Params(eqIndex byte, masterGain int16, bands []EQBand) []byte {
 	for _, b := range bands {
 		buf := make([]byte, 7)
 		binary.LittleEndian.PutUint16(buf[0:2], b.Freq)
-		binary.LittleEndian.PutUint16(buf[2:4], uint16(clampGain(b.Gain)))
+		binary.LittleEndian.PutUint16(buf[2:4], uint16(b.Gain))
 		binary.LittleEndian.PutUint16(buf[4:6], b.Q)
 		buf[6] = b.BandType
 		params = append(params, buf...)

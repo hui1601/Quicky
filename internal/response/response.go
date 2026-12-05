@@ -7,9 +7,9 @@ import (
 )
 
 type Battery struct {
-	Left     BatteryInfo
-	Right    BatteryInfo
-	Case     BatteryInfo
+	Left  BatteryInfo
+	Right BatteryInfo
+	Case  BatteryInfo
 }
 
 type BatteryInfo struct {
@@ -151,7 +151,7 @@ type EarTipFitResult struct {
 }
 
 const (
-	EarTipFitReady  byte = 0x00
+	EarTipFitReady   byte = 0x00
 	EarTipFitResult_ byte = 0x02
 )
 
@@ -324,4 +324,149 @@ func ParseMusicInfo(params []byte) (byte, []MusicFile, error) {
 		data = data[6:]
 	}
 	return startToneID, files, nil
+}
+
+// ParametricBand is one decoded band of a 0x20/0x22/0x46/0x47 parametric-EQ
+// response (Protocol.EqBand).
+type ParametricBand struct {
+	Freq     uint16
+	GainDB   float64
+	Q        float64
+	BandType byte
+}
+
+// ParametricEQ is the decoded form of a 0x20/0x22/0x46/0x47 response:
+// [eqIndex, masterGain s16LE, bands...]. Bands are 6 bytes on 0x20 and
+// 7 bytes on 0x22/0x46/0x47.
+type ParametricEQ struct {
+	EQIndex      byte
+	MasterGainDB float64
+	Bands        []ParametricBand
+}
+
+// ParseParametricEQ decodes a parametric-EQ response with the exact shape
+// checks of Protocol.parseParametricEq: the parameter block must be longer
+// than 9 bytes and the remainder must divide evenly into the command's band
+// stride.
+func ParseParametricEQ(cmdID byte, params []byte) (ParametricEQ, error) {
+	stride := 7
+	if cmdID == 0x20 {
+		stride = 6
+	}
+	if len(params) <= 9 {
+		return ParametricEQ{}, fmt.Errorf("eq 0x%02X: need more than 9 params, got %d", cmdID, len(params))
+	}
+	remaining := len(params) - 3
+	if remaining%stride != 0 {
+		return ParametricEQ{}, fmt.Errorf("eq 0x%02X: %d band bytes not a multiple of %d", cmdID, remaining, stride)
+	}
+	eq := ParametricEQ{
+		EQIndex:      params[0],
+		MasterGainDB: float64(int16(binary.LittleEndian.Uint16(params[1:3]))) / 100,
+		Bands:        make([]ParametricBand, 0, remaining/stride),
+	}
+	for offset := 3; offset+stride <= len(params); offset += stride {
+		band := ParametricBand{
+			Freq:   binary.LittleEndian.Uint16(params[offset:]),
+			GainDB: float64(int16(binary.LittleEndian.Uint16(params[offset+2:]))) / 100,
+			Q:      float64(binary.LittleEndian.Uint16(params[offset+4:])) / 100,
+		}
+		if stride == 7 {
+			band.BandType = params[offset+6]
+		}
+		eq.Bands = append(eq.Bands, band)
+	}
+	return eq, nil
+}
+
+// EQCharacteristic is a parsed raw read of characteristic 0x000B in the
+// standard protocol: [eqType, gains..., gameEQType?, currentMode?]. Gains are
+// signed dB*10 bytes (DeviceViewModel divides Byte.toInt() by 10).
+type EQCharacteristic struct {
+	Gains       []float64
+	CurrentMode *byte
+}
+
+// ParseEQCharacteristic matches DeviceViewModel.handleRawNotification for the
+// EQ characteristic: a 13-byte value carries currentMode in byte 12 and gains
+// in bytes 1..10; any other length above one byte exposes bytes 1..end as
+// gains and leaves the preset untouched.
+func ParseEQCharacteristic(value []byte) (EQCharacteristic, error) {
+	if len(value) == 0 {
+		return EQCharacteristic{}, fmt.Errorf("eq characteristic: empty value")
+	}
+	var out EQCharacteristic
+	if len(value) == 13 {
+		mode := value[12]
+		out.CurrentMode = &mode
+		value = value[:11]
+	}
+	if len(value) > 1 {
+		out.Gains = make([]float64, 0, len(value)-1)
+		for _, b := range value[1:] {
+			out.Gains = append(out.Gains, float64(int8(b))/10)
+		}
+	}
+	return out, nil
+}
+
+// ANCWear is the decoded 0x29 ANC wear state. A single-byte payload is
+// duplicated internally, matching the app.
+type ANCWear struct {
+	Value  byte
+	Second byte
+}
+
+func ParseANCWear(params []byte) (ANCWear, error) {
+	if len(params) < 1 {
+		return ANCWear{}, fmt.Errorf("anc wear: need at least 1 byte, got %d", len(params))
+	}
+	w := ANCWear{Value: params[0], Second: params[0]}
+	if len(params) >= 2 {
+		w.Second = params[1]
+	}
+	return w, nil
+}
+
+// JLEQ is the decoded JL native EQ state: [mode, gains...] where gains are
+// signed dB*10 bytes and 0x7F means "no change" (0 dB).
+type JLEQ struct {
+	Mode  byte
+	Gains []float64
+}
+
+func ParseJLEQ(params []byte) (JLEQ, error) {
+	if len(params) < 1 {
+		return JLEQ{}, fmt.Errorf("jl eq: need at least the mode byte")
+	}
+	out := JLEQ{Mode: params[0]}
+	for _, b := range params[1:] {
+		if b == 0x7F {
+			out.Gains = append(out.Gains, 0)
+			continue
+		}
+		out.Gains = append(out.Gains, float64(int8(b))/10)
+	}
+	return out, nil
+}
+
+// JLNoiseMode is the decoded ADV noise-mode register:
+// [mode, length 6, min BE16, max BE16, current BE16].
+type JLNoiseMode struct {
+	Mode        byte
+	MinGain     int
+	MaxGain     int
+	CurrentGain int
+}
+
+func ParseJLNoiseMode(params []byte) (JLNoiseMode, error) {
+	if len(params) < 8 {
+		return JLNoiseMode{}, fmt.Errorf("jl noise mode: need 8 bytes, got %d", len(params))
+	}
+	return JLNoiseMode{
+		Mode:        params[0],
+		MinGain:     int(binary.BigEndian.Uint16(params[2:])),
+		MaxGain:     int(binary.BigEndian.Uint16(params[4:])),
+		CurrentGain: int(binary.BigEndian.Uint16(params[6:])),
+	}, nil
 }

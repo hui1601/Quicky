@@ -1,2 +1,5 @@
 .jetti-cache
 tmp/
+__pycache__/
+*.py[cod]
+scripts/output/
