@@ -5,19 +5,20 @@
 A Go library and three frontends for controlling QCY Bluetooth earbuds on Linux
 over BLE GATT. It implements the standard QCY service, the JL/JL-NEW RCSP
 dialects, ZR payloads, BES/H4 EQ, and the WuQi SoundProtocol3936 fallback, with
-packet codecs aligned to the reference Android client.
+packet codecs matched to the reference Android client.
 
-> **Status: codec parity, not hardware validation.** No QCY hardware is attached
-> in this repository. Packet/framing behavior is unit-tested; live BLE behavior
-> on real earbuds is still unverified. Use at your own risk.
+> **Status: codec parity, not hardware validation.** This project was developed
+> without any QCY hardware to test against. Packet/framing behavior is
+> unit-tested; live BLE behavior on real earbuds is still unverified. Use at your
+> own risk.
 
 ## Frontends
 
 | Frontend | Binary | What it is | Run |
 |---|---|---|---|
-| CLI | `quicky` | One command per connection; scan, diagnostics, full command surface | `go build -o quicky ./cmd/quicky` |
+| CLI | `quicky` | One command per connection, plus scanning and diagnostics | `go build -o quicky ./cmd/quicky` |
 | TUI | `quicky-tui` | Keyboard-driven Bubble Tea console with six screens | `go build -o quicky-tui ./cmd/quicky-tui` |
-| GUI | `quicky-gui` | Local web app on `127.0.0.1:8787` with JSON API + SSE | `go build -o quicky-gui ./cmd/quicky-gui` |
+| GUI | `quicky-gui` | Local web app on `127.0.0.1:8787` with a JSON API and SSE | `go build -o quicky-gui ./cmd/quicky-gui` |
 
 Install the CLI directly:
 
@@ -26,7 +27,8 @@ go install github.com/hui1601/Quicky/cmd/quicky@latest
 ```
 
 Requires Go 1.23.1+ and BlueZ on Linux. The process needs access to the system
-D-Bus and Bluetooth adapter (typically the `bluetooth` group or root).
+D-Bus and the Bluetooth adapter (typically through the `bluetooth` group or as
+root).
 
 ## Quick start
 
@@ -55,8 +57,8 @@ quicky device --vendor jl-new AA:BB:CC:DD:EE:FF info
 ## Features
 
 - **Discovery** — company ID `0x521C`, battery/charging (including models that
-  hide the box slot), control/other MACs, vendor routing, duplicated-advert
-  suppression.
+  hide the box slot), control/other MACs, vendor routing,
+  duplicate-advertisement suppression.
 - **Vendors** — STANDARD (`0xA001`), JL / JL-NEW (RCSP tunnel and ADV dialects),
   ZR (raw EQ/key/time payloads), BES (standard service plus H4 EQ), WuQi
   (SoundProtocol3936, including the `0x7033` fallback).
@@ -86,9 +88,9 @@ cmd/quicky   cmd/quicky-tui   cmd/quicky-gui
       JL/WuQi/ZR             QCY builders + typed parsing
 ```
 
-The library never imports a frontend. Frontends use only `lib`, and probe
+The library never imports a frontend. Frontends depend only on `lib` and probe
 capabilities (`SupportsParametricEQ`, `SupportsRawGATT`, `HasWuqiChannel`,
-`MTU`) instead of switching on vendor strings. See
+`MTU`) rather than switching on vendor strings. See
 [docs/architecture.md](docs/architecture.md) for transport/lifecycle details.
 
 ## Library example
@@ -168,17 +170,17 @@ transport queues/events, and remote-disconnect state transitions.
 
 ## Hardware status
 
-Implemented and unit-tested from the reference Android client: framing, command
-payloads, EQ codecs, checksums and parser behavior. Not yet verified on real
-hardware: actual ATT write selection, CCCD/notify results, MTU negotiation,
-firmware acceptance of commands/EQ, JL fragmentation, WuQi status handling, ZR
-DSP output, and real remote link loss.
+Implemented against the reference Android client and unit-tested: framing,
+command payloads, EQ codecs, checksums and parser behavior. Not yet verified on
+real hardware: the actual ATT write procedure, CCCD/notify results, MTU
+negotiation, firmware acceptance of commands/EQ, JL fragmentation/reassembly,
+WuQi status handling, ZR DSP output, and real remote link loss.
 
 ## Disclaimer
 
 This is an independent reverse-engineering hobby project. It is not affiliated
-with QCY, not endorsed by QCY, and QCY probably wishes it weren't associated
-with it at all.
+with or endorsed by QCY, and QCY probably wishes this project had never seen
+the light of day.
 
 Most of the code was written by AI coding agents with only a light dusting of
 human review, so quality ranges from "surprisingly fine" to "why is this even
@@ -187,10 +189,10 @@ not work at all, may behave differently per firmware version, and could brick
 your earbuds, drain their batteries, or make you miss an alarm.
 
 Nothing here has been validated on actual hardware; passing codec and build
-tests proves the code compiles, not that your earbuds will listen.
+tests shows internal consistency, not that real earbuds will respond.
 
-No warranty, no liability, no claimed rights regarding its functionality. You
-use it at your own risk.
+No warranty is offered, no liability is accepted, and no rights are claimed
+over its functionality. You use it at your own risk.
 
 Maintenance is best-effort and may stall whenever the author isn't actively
 using QCY earbuds.
